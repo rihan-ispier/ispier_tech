@@ -33,6 +33,12 @@ export default defineConfig(() => {
     optimizeDeps: {
       include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
     },
+    build: {
+      modulePreload: false,
+      rollupOptions: {
+        external: ['\0vite/preload-helper.js', 'vite/preload-helper.js'],
+      },
+    },
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
