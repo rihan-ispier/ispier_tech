@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://ispier.com/sitemap.xml
