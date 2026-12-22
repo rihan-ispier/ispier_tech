@@ -1,6 +1,17 @@
+<<<<<<< HEAD
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+=======
 node_modules
 dist
 .env
 .env.*
 !.env.example
 *.log
+>>>>>>> c77cf75dc3cebfad2a16b74ffdd72327844bc53c

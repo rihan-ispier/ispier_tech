@@ -1,0 +1,704 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ispier — Turn Online Conversations Into Measurable Business Growth</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="02bf3c584a43a85d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F8F5ED',
+        'midnight-navy': '#07142F',
+        'cobalt-blue': '#1554C8',
+        'cobalt-tint': '#7AA8FF',
+        'charcoal': '#333333',
+        'pure-white': '#FFFFFF',
+        'border-neutral': '#E4DFD3',
+        'muted-ink': '#5A5954',
+        'light-primary': '#1554C8',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#07142F',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F8F5ED',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-subtle': '#F2EEE4',
+        'light-on-surface': '#07142F',
+        'light-on-surface-muted': '#333333',
+        'light-outline': '#DCD6C8',
+        'light-outline-strong': '#C7C0B0',
+        'dark-primary': '#1554C8',
+        'dark-on-primary': '#FFFFFF',
+        'dark-surface': '#07142F',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-muted': '#CBD5E1',
+        'dark-outline': '#1E3156',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-md': '64px',
+        'section-lg': '80px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'panel-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline">
+      <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <!-- Brand -->
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="3" y="15" width="4" height="9" rx="1" fill="#1554C8"></rect>
+            <rect x="10" y="10" width="4" height="14" rx="1" fill="#1554C8"></rect>
+            <rect x="17" y="5" width="4" height="19" rx="1" fill="#07142F"></rect>
+            <path d="M4 11L12 5L19 8L25 3" stroke="#1554C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M21 3H25V7" stroke="#1554C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-headline text-headline-sm text-midnight-navy" data-design-text-token="headline-sm">Ispier</span>
+        </a>
+
+        <!-- Centered Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="#top" class="font-label text-label-lg text-midnight-navy border-b-2 border-midnight-navy pb-1" data-design-text-token="label-lg">Home</a>
+          <a href="#services" class="inline-flex items-center gap-1 font-label text-label-lg text-charcoal hover:text-cobalt-blue transition-colors duration-state-change" data-design-text-token="label-lg">
+            <span>Services</span>
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">expand_more</span>
+          </a>
+          <a href="#impact" class="font-label text-label-lg text-charcoal hover:text-cobalt-blue transition-colors duration-state-change" data-design-text-token="label-lg">About Us</a>
+          <a href="#pricing" class="font-label text-label-lg text-charcoal hover:text-cobalt-blue transition-colors duration-state-change" data-design-text-token="label-lg">Pricing</a>
+          <a href="#testimonials" class="font-label text-label-lg text-charcoal hover:text-cobalt-blue transition-colors duration-state-change" data-design-text-token="label-lg">Blog</a>
+          <a href="#contact" class="font-label text-label-lg text-charcoal hover:text-cobalt-blue transition-colors duration-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <!-- Right Strategy Call Button -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm rounded-full bg-cobalt-blue text-pure-white px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-midnight-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt-blue shrink-0">
+          <span data-design-text-token="label-lg">Book a Free Strategy Call</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Hero Section -->
+      <section class="relative bg-light-surface border-b border-light-outline overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <!-- Left Content -->
+          <div class="lg:col-span-6 px-gutter-md lg:pl-page-margin lg:pr-gutter-xl py-section-md flex flex-col justify-between gap-gutter-xl z-10">
+            <div class="space-y-gutter-lg">
+              <div class="flex items-center gap-gutter-md">
+                <span class="font-label text-label-sm uppercase text-muted-ink" data-design-text-token="label-sm">NEXT GEN SAAS TOOLS</span>
+                <span class="h-px w-12 bg-light-outline-strong" aria-hidden="true"></span>
+              </div>
+
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-midnight-navy text-balance">
+                Turn Online Conversations Into Measurable <span class="italic text-cobalt-blue">Business Growth.</span>
+              </h1>
+
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-charcoal max-w-prose text-pretty">
+                We help ambitious brands scale through strategic Reddit marketing, Quora authority, Wikipedia strategy, SEO and organic digital growth.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-cobalt-blue text-pure-white px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-midnight-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt-blue">
+                  <span data-design-text-token="label-lg">Book a Free Strategy Call</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+
+                <a href="#services" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-pure-white text-midnight-navy border border-light-outline-strong px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-midnight-navy hover:bg-light-surface-subtle">
+                  <span class="material-symbols-outlined text-title-md text-cobalt-blue" aria-hidden="true">play_circle</span>
+                  <span data-design-text-token="label-lg">Explore Our Services</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- 4 Key Hero Stats -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-gutter-md border-t border-light-outline pt-gutter-lg">
+              <div class="pr-gutter-md border-r border-light-outline">
+                <div class="font-headline text-headline-sm text-midnight-navy tabular-nums" data-design-text-token="headline-sm">500+</div>
+                <div class="font-body text-body-sm text-muted-ink mt-0.5" data-design-text-token="body-sm">Brands Scaled</div>
+              </div>
+              <div class="px-gutter-md lg:border-r border-light-outline">
+                <div class="font-headline text-headline-sm text-midnight-navy tabular-nums" data-design-text-token="headline-sm">98%</div>
+                <div class="font-body text-body-sm text-muted-ink mt-0.5" data-design-text-token="body-sm">Client Retention</div>
+              </div>
+              <div class="pr-gutter-md lg:px-gutter-md border-r border-light-outline">
+                <div class="font-headline text-headline-sm text-midnight-navy tabular-nums" data-design-text-token="headline-sm">10x</div>
+                <div class="font-body text-body-sm text-muted-ink mt-0.5" data-design-text-token="body-sm">Average ROI</div>
+              </div>
+              <div class="pl-gutter-md">
+                <div class="font-headline text-headline-sm text-midnight-navy tabular-nums" data-design-text-token="headline-sm">10+</div>
+                <div class="font-body text-body-sm text-muted-ink mt-0.5" data-design-text-token="body-sm">Years Expertise</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Conference Room Photo + Floating Metric Panel -->
+          <div class="lg:col-span-6 relative min-h-[340px] lg:min-h-[480px]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDjvTYR_ueRLuYRk4zQlAprKYhor-CDDv2QfZc2iSarz5l4Ih7_J4_07sifWEkkgG2KAOAe3VGk2TtSpd0OGHb_KMU0gxgT96L8rPZ2jln7xoHdTWT0muQ4iCGRm1h2cWchzmaJA3nHTgT2r2d2JmNDMpbVzdUh6Mwzd2ZIkzg1B5SIo6kNxW-62-ztRohBz9XUNZ9PO7G50uqcdLps16d7mf1-FbWzI11eoiB8SQYU87apPRpyLbHGcnR_M5mPsg" alt="Ispier corporate conference room with midnight navy branded wall, natural daylight, and indoor greenery" class="w-full h-full object-cover" data-stitch-original-src="5c1b87cc0d5906c8===../../images/hero_conference_room.jpg">
+            <div class="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-light-surface to-transparent pointer-events-none"></div>
+
+            <!-- Floating Organic Traffic Growth Panel -->
+            <div class="absolute bottom-gutter-lg right-gutter-lg bg-pure-white border border-light-outline rounded-md p-gutter-md shadow-lg w-60">
+              <div class="font-label text-label-md text-muted-ink" data-design-text-token="label-md">Organic Traffic Growth</div>
+              <div class="flex items-end justify-between gap-gutter-sm mt-1">
+                <span class="font-headline text-headline-md text-midnight-navy tabular-nums" data-design-text-token="headline-md">+240%</span>
+                <svg width="92" height="40" viewBox="0 0 92 40" fill="none" aria-hidden="true">
+                  <path d="M4 34L24 27L38 30L56 18L70 21L88 6" stroke="#1554C8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M4 34L24 27L38 30L56 18L70 21L88 6V38H4V34Z" fill="#1554C8" fill-opacity="0.12"></path>
+                  <circle cx="88" cy="6" r="3" fill="#1554C8"></circle>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section id="services" class="bg-light-surface border-b border-light-outline py-section-sm">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Left Editorial Intro -->
+          <div class="lg:col-span-3 flex flex-col justify-between lg:pr-gutter-md">
+            <div class="space-y-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase text-muted-ink" data-design-text-token="label-sm">OUR SERVICES</span>
+                <span class="h-px w-8 bg-light-outline-strong" aria-hidden="true"></span>
+              </div>
+              <h2 class="font-headline text-headline-md text-midnight-navy text-balance" data-design-text-token="headline-md">
+                Complete Digital Growth Solutions
+              </h2>
+              <p class="font-body text-body-sm text-charcoal text-pretty" data-design-text-token="body-sm">
+                From community marketing to SEO, we offer end-to-end solutions for sustainable growth.
+              </p>
+            </div>
+            <div class="pt-gutter-md">
+              <a href="#pricing" class="inline-flex items-center gap-1 font-label text-label-lg text-cobalt-blue hover:text-midnight-navy transition-colors duration-state-change" data-design-text-token="label-lg">
+                <span>View All Services</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Center 4x2 Services Grid -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+            <!-- 1. Reddit Marketing -->
+            <a href="#contact" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-pure-white border border-light-outline rounded p-gutter-md flex flex-col justify-between hover:border-cobalt-blue transition-colors duration-state-change">
+              <div class="flex items-start justify-between gap-2 mb-gutter-sm">
+                <span class="material-symbols-outlined text-cobalt-blue text-title-lg" aria-hidden="true">forum</span>
+                <span class="material-symbols-outlined text-cobalt-blue text-title-sm" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-title-sm text-midnight-navy" data-design-text-token="title-sm">Reddit Marketing</h3>
+                <p class="font-body text-body-sm text-muted-ink mt-1" data-design-text-token="body-sm">Grow your brand in active communities.</p>
+              </div>
+            </a>
+
+            <!-- 2. Quora Marketing -->
+            <a href="#contact" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-pure-white border border-light-outline rounded p-gutter-md flex flex-col justify-between hover:border-cobalt-blue transition-colors duration-state-change">
+              <div class="flex items-start justify-between gap-2 mb-gutter-sm">
+                <span class="material-symbols-outlined text-cobalt-blue text-title-lg" aria-hidden="true">quiz</span>
+                <span class="material-symbols-outlined text-cobalt-blue text-title-sm" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-title-sm text-midnight-navy" data-design-text-token="title-sm">Quora Marketing</h3>
+                <p class="font-body text-body-sm text-muted-ink mt-1" data-design-text-token="body-sm">Get high-quality leads from Quora.</p>
+              </div>
+            </a>
+
+            <!-- 3. Wikipedia Strategy -->
+            <a href="#contact" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-pure-white border border-light-outline rounded p-gutter-md flex flex-col justify-between hover:border-cobalt-blue transition-colors duration-state-change">
+              <div class="flex items-start justify-between gap-2 mb-gutter-sm">
+                <span class="material-symbols-outlined text-cobalt-blue text-title-lg" aria-hidden="true">menu_book</span>
+                <span class="material-symbols-outlined text-cobalt-blue text-title-sm" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-title-sm text-midnight-navy" data-design-text-token="title-sm">Wikipedia Strategy</h3>
+                <p class="font-body text-body-sm text-muted-ink mt-1" data-design-text-token="body-sm">Build authority and credibility.</p>
+              </div>
+            </a>
+
+            <!-- 4. SEO Services -->
+            <a href="#contact" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-pure-white border border-light-outline rounded p-gutter-md flex flex-col justify-between hover:border-cobalt-blue transition-colors duration-state-change">
+              <div class="flex items-start justify-between gap-2 mb-gutter-sm">
+                <span class="material-symbols-outlined text-cobalt-blue text-title-lg" aria-hidden="true">search</span>
+                <span class="material-symbols-outlined text-cobalt-blue text-title-sm" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-title-sm text-midnight-navy" data-design-text-token="title-sm">SEO Services</h3>
+                <p class="font-body text-body-sm text-muted-ink mt-1" data-design-text-token="body-sm">Rank higher, grow organically.</p>
+              </div>
+            </a>
+
+            <!-- 5. Social Media Marketing -->
+            <a href="#contact" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-pure-white border border-light-outline rounded p-gutter-md flex flex-col justify-between hover:border-cobalt-blue transition-colors duration-state-change">
+              <div class="flex items-start justify-between gap-2 mb-gutter-sm">
+                <span class="material-symbols-outlined text-cobalt-blue text-title-lg" aria-hidden="true">groups</span>
+                <span class="material-symbols-outlined text-cobalt-blue text-title-sm" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-title-sm text-midnight-navy" data-design-text-token="title-sm">Social Media Marketing</h3>
+                <p class="font-body text-body-sm text-muted-ink mt-1" data-design-text-token="body-sm">Engage your audience effectively.</p>
+              </div>
+            </a>
+
+            <!-- 6. Website Development -->
+            <a href="#contact" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-pure-white border border-light-outline rounded p-gutter-md flex flex-col justify-between hover:border-cobalt-blue transition-colors duration-state-change">
+              <div class="flex items-start justify-between gap-2 mb-gutter-sm">
+                <span class="material-symbols-outlined text-cobalt-blue text-title-lg" aria-hidden="true">code</span>
+                <span class="material-symbols-outlined text-cobalt-blue text-title-sm" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-title-sm text-midnight-navy" data-design-text-token="title-sm">Website Development</h3>
+                <p class="font-body text-body-sm text-muted-ink mt-1" data-design-text-token="body-sm">Build powerful websites.</p>
+              </div>
+            </a>
+
+            <!-- 7. Brand Promotion -->
+            <a href="#contact" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-pure-white border border-light-outline rounded p-gutter-md flex flex-col justify-between hover:border-cobalt-blue transition-colors duration-state-change">
+              <div class="flex items-start justify-between gap-2 mb-gutter-sm">
+                <span class="material-symbols-outlined text-cobalt-blue text-title-lg" aria-hidden="true">campaign</span>
+                <span class="material-symbols-outlined text-cobalt-blue text-title-sm" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-title-sm text-midnight-navy" data-design-text-token="title-sm">Brand Promotion</h3>
+                <p class="font-body text-body-sm text-muted-ink mt-1" data-design-text-token="body-sm">Increase your brand presence.</p>
+              </div>
+            </a>
+
+            <!-- 8. Digital Marketing -->
+            <a href="#contact" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-pure-white border border-light-outline rounded p-gutter-md flex flex-col justify-between hover:border-cobalt-blue transition-colors duration-state-change">
+              <div class="flex items-start justify-between gap-2 mb-gutter-sm">
+                <span class="material-symbols-outlined text-cobalt-blue text-title-lg" aria-hidden="true">trending_up</span>
+                <span class="material-symbols-outlined text-cobalt-blue text-title-sm" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-title-sm text-midnight-navy" data-design-text-token="title-sm">Digital Marketing</h3>
+                <p class="font-body text-body-sm text-muted-ink mt-1" data-design-text-token="body-sm">Drive measurable growth.</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Right Dark Mountain Feature Card -->
+          <div class="lg:col-span-3 relative rounded overflow-hidden bg-midnight-navy text-pure-white flex flex-col justify-between p-gutter-lg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSWzMn4P2Zv9RfFLKeKg3LqbBwnKW8VtSs33OKGw_Luyn1mUrIXJwoKi5v4Icji0Us1NZ4A77B1QT1ZJhxLy2iQArvxc9C3ugZIPpgDqHB43-oS8p9aIEqNHklFnCisJG4qmExcnHUB3qe-fkA6Hrpu78XC4u7kZdf9oimFXlbTuRq1jOWeZgkQimOnWjWswT2jTgUWBvQesIdBUPRD_7EHDwKhduHIqdh2NW8cwPPj_kM6263MDSb8pR2Yg" alt="Snow-capped alpine mountain peak against a midnight navy sky" class="absolute inset-0 w-full h-full object-cover opacity-55" data-stitch-original-src="889dc6e105775560===../../images/cta_mountain_dark.jpg">
+            <div class="absolute inset-0 bg-gradient-to-r from-midnight-navy via-midnight-navy/85 to-transparent"></div>
+            <div class="relative z-10 space-y-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-pure-white text-balance" data-design-text-token="headline-sm">
+                Let&#39;s Grow Together.
+              </h3>
+              <p class="font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">
+                Talk to our experts and get a customized growth strategy.
+              </p>
+            </div>
+            <div class="relative z-10 pt-gutter-lg">
+              <a href="#contact" class="inline-flex items-center gap-gutter-xs rounded-full bg-pure-white text-midnight-navy px-gutter-md py-2 font-label text-label-md hover:bg-cobalt-blue hover:text-pure-white transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Contact Us</span>
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Impact + Pricing Section -->
+      <section id="impact" class="bg-light-surface border-b border-light-outline py-section-sm">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left: Our Impact + Analytics Laptop Photo -->
+          <div class="lg:col-span-4 space-y-gutter-lg">
+            <div class="space-y-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase text-muted-ink" data-design-text-token="label-sm">OUR IMPACT</span>
+                <span class="h-px w-8 bg-light-outline-strong" aria-hidden="true"></span>
+              </div>
+              <h2 class="font-headline text-headline-md text-midnight-navy text-balance" data-design-text-token="headline-md">
+                Trusted by 500+ Brands
+              </h2>
+              <p class="font-body text-body-sm text-charcoal text-pretty" data-design-text-token="body-sm">
+                A decade of expertise in helping businesses grow through organic marketing and strategic partnerships.
+              </p>
+              <div class="pt-gutter-xs">
+                <a href="#testimonials" class="inline-flex items-center gap-1 font-label text-label-lg text-cobalt-blue hover:text-midnight-navy transition-colors duration-state-change" data-design-text-token="label-lg">
+                  <span>About Ispier</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="rounded overflow-hidden border border-light-outline">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA420TecjFxqrzMm9fpFGcg1MucCV__mMSjtHsakLbpdJeM77yh3H8EnIp6nyi1KN7bVt2-jxC5EzfAuN3wa6lIYiiBsQtUYBpc_4il_t2Ujo9efUj5tDlaX_dMK9ku5S-KpHBuK1nll5UIbw699sNw80OlkDb_KGjb-clW_GSZ8lyJfqCykQePg9u2BKad925hGQVEx7E1jQBy1evyzgFHZuNBEZlWpRCJDkqV3eLbc_fINhnOaTqN8uRNix4nblthZg" alt="Analytics laptop displaying upward organic growth chart on a sunlit office desk" class="w-full h-52 object-cover" data-stitch-original-src="47e89887aa26bb85===../../images/impact_laptop_analytics.jpg">
+            </div>
+          </div>
+
+          <!-- Right: Pricing Plans -->
+          <div id="pricing" class="lg:col-span-8 space-y-gutter-lg">
+            <div class="flex flex-wrap items-end justify-between gap-gutter-lg">
+              <div class="space-y-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-label text-label-sm uppercase text-muted-ink" data-design-text-token="label-sm">PRICING PLANS</span>
+                  <span class="h-px w-8 bg-light-outline-strong" aria-hidden="true"></span>
+                </div>
+                <h2 class="font-headline text-headline-md text-midnight-navy text-balance" data-design-text-token="headline-md">
+                  Flexible Plans for Every Growth Stage
+                </h2>
+                <p class="font-body text-body-sm text-charcoal" data-design-text-token="body-sm">
+                  Choose the perfect plan to supercharge your digital presence.
+                </p>
+              </div>
+              <a href="#contact" class="inline-flex items-center gap-1 font-label text-label-lg text-cobalt-blue hover:text-midnight-navy shrink-0" data-design-text-token="label-lg">
+                <span>Compare Plans</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <!-- 3 Equal-Height Pricing Panels -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md items-stretch">
+              <!-- Starter -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-pure-white border border-light-outline rounded-md p-gutter-lg flex flex-col justify-between h-full">
+                <div>
+                  <header class="border-b border-light-outline pb-gutter-md mb-gutter-md">
+                    <h3 class="font-title text-title-md text-midnight-navy" data-design-text-token="title-md">Starter</h3>
+                    <div class="mt-2 flex items-center gap-1">
+                      <span class="font-headline text-headline-md text-midnight-navy tabular-nums" data-design-text-token="headline-md">₹9,999</span>
+                      <span class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">/month</span>
+                    </div>
+                  </header>
+                  <ul class="space-y-2.5 mb-gutter-lg">
+                    <li class="flex items-start gap-2 font-body text-body-sm text-charcoal" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-cobalt-blue text-title-md shrink-0" aria-hidden="true">check</span>
+                      <span>Reddit Marketing (2 subreddits)</span>
+                    </li>
+                    <li class="flex items-start gap-2 font-body text-body-sm text-charcoal" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-cobalt-blue text-title-md shrink-0" aria-hidden="true">check</span>
+                      <span>Quora Answers (10/month)</span>
+                    </li>
+                    <li class="flex items-start gap-2 font-body text-body-sm text-charcoal" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-cobalt-blue text-title-md shrink-0" aria-hidden="true">check</span>
+                      <span>Basic SEO Audit</span>
+                    </li>
+                    <li class="flex items-start gap-2 font-body text-body-sm text-charcoal" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-cobalt-blue text-title-md shrink-0" aria-hidden="true">check</span>
+                      <span>Monthly Report</span>
+                    </li>
+                    <li class="flex items-start gap-2 font-body text-body-sm text-charcoal" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-cobalt-blue text-title-md shrink-0" aria-hidden="true">check</span>
+                      <span>Email Support</span>
+                    </li>
+                  </ul>
+                </div>
+                <footer>
+                  <button type="button" class="w-full inline-flex items-center justify-center gap-1 rounded-full border border-light-outline-strong bg-pure-white text-midnight-navy py-2.5 px-4 font-label text-label-md hover:border-midnight-navy transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Get Started</span>
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Growth (Most Popular) -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative bg-pure-white border-2 border-cobalt-blue rounded-md p-gutter-lg flex flex-col justify-between h-full">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-cobalt-blue text-pure-white rounded-full px-3 py-0.5 font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">
+                  Most Popular
+                </div>
+                <div>
+                  <header class="border-b border-light-outline pb-gutter-md mb-gutter-md">
+                    <h3 class="font-title text-title-md text-midnight-navy" data-design-text-token="title-md">Growth</h3>
+                    <div class="mt-2 flex items-center gap-1">
+                      <span class="font-headline text-headline-md text-midnight-navy tabular-nums" data-design-text-token="headline-md">₹24,999</span>
+                      <span class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">/month</span>
+                    </div>
+                  </header>
+                  <ul class="space-y-2.5 mb-gutter-lg">
+                    <li class="flex items-start gap-2 font-body text-body-sm text-charcoal" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-cobalt-blue text-title-md shrink-0" aria-hidden="true">check</span>
+                      <span>Reddit Marketing (5 subreddits)</span>
+                    </li>
+                    <li class="flex items-start gap-2 font-body text-body-sm text-charcoal" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-cobalt-blue text-title-md shrink-0" aria-hidden="true">check</span>
+                      <span>Quora Answers (30/month)</span>
+                    </li>
+                    <li class="flex items-start gap-2 font-body text-body-sm text-charcoal" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-cobalt-blue text-title-md shrink-0" aria-hidden="true">check</span>
+                      <span>Wikipedia Strategy</span>
+                    </li>
+                    <li class="flex items-start gap-2 font-body text-body-sm text-charcoal" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-cobalt-blue text-title-md shrink-0" aria-hidden="true">check</span>
+                      <span>On-Page SEO + Link Building</span>
+                    </li>
+                    <li class="flex items-start gap-2 font-body text-body-sm text-charcoal" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-cobalt-blue text-title-md shrink-0" aria-hidden="true">check</span>
+                      <span>Social Media (2 platforms)</span>
+                    </li>
+                  </ul>
+                </div>
+                <footer>
+                  <button type="button" class="w-full inline-flex items-center justify-center gap-1 rounded-full bg-cobalt-blue text-pure-white py-2.5 px-4 font-label text-label-md hover:bg-midnight-navy transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Choose Growth</span>
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Enterprise -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-pure-white border border-light-outline rounded-md p-gutter-lg flex flex-col justify-between h-full">
+                <div>
+                  <header class="border-b border-light-outline pb-gutter-md mb-gutter-md">
+                    <h3 class="font-title text-title-md text-midnight-navy" data-design-text-token="title-md">Enterprise</h3>
+                    <div class="mt-2">
+                      <span class="font-headline text-headline-sm text-midnight-navy" data-design-text-token="headline-sm">Custom Pricing</span>
+                    </div>
+                  </header>
+                  <ul class="space-y-2.5 mb-gutter-lg">
+                    <li class="flex items-start gap-2 font-body text-body-sm text-charcoal" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-cobalt-blue text-title-md shrink-0" aria-hidden="true">check</span>
+                      <span>Unlimited Campaigns</span>
+                    </li>
+                    <li class="flex items-start gap-2 font-body text-body-sm text-charcoal" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-cobalt-blue text-title-md shrink-0" aria-hidden="true">check</span>
+                      <span>Full Wikipedia Management</span>
+                    </li>
+                    <li class="flex items-start gap-2 font-body text-body-sm text-charcoal" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-cobalt-blue text-title-md shrink-0" aria-hidden="true">check</span>
+                      <span>Technical SEO + Authority</span>
+                    </li>
+                    <li class="flex items-start gap-2 font-body text-body-sm text-charcoal" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-cobalt-blue text-title-md shrink-0" aria-hidden="true">check</span>
+                      <span>Social Media (all platforms)</span>
+                    </li>
+                    <li class="flex items-start gap-2 font-body text-body-sm text-charcoal" data-design-text-token="body-sm">
+                      <span class="material-symbols-outlined text-cobalt-blue text-title-md shrink-0" aria-hidden="true">check</span>
+                      <span>Dedicated Account Manager</span>
+                    </li>
+                  </ul>
+                </div>
+                <footer>
+                  <button type="button" class="w-full inline-flex items-center justify-center gap-1 rounded-full border border-light-outline-strong bg-pure-white text-midnight-navy py-2.5 px-4 font-label text-label-md hover:border-midnight-navy transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Talk to Sales</span>
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </footer>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials + Final CTA Section -->
+      <section id="testimonials" class="bg-light-surface">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <!-- Left Testimonials -->
+          <div class="lg:col-span-8 px-gutter-md lg:pl-page-margin lg:pr-gutter-xl py-section-sm space-y-gutter-lg">
+            <div class="flex items-end justify-between gap-gutter-lg">
+              <div class="space-y-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-label text-label-sm uppercase text-muted-ink" data-design-text-token="label-sm">TESTIMONIALS</span>
+                  <span class="h-px w-8 bg-light-outline-strong" aria-hidden="true"></span>
+                </div>
+                <h2 class="font-headline text-headline-md text-midnight-navy" data-design-text-token="headline-md">
+                  What Our Clients Say About Us
+                </h2>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md items-stretch">
+              <!-- Testimonial 1 -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-pure-white border border-light-outline rounded p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+                <p class="font-body text-body-sm text-charcoal" data-design-text-token="body-sm">
+                  &#34;Ispier&#39;s Reddit strategy tripled our organic traffic in 4 months.&#34;
+                </p>
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAEK56HkPUu1l4QRNBXLaH2XzxvUnoGaFoW7D5QczSr0_r2OZOECnrwGi0yQ4XVYoMyf1pjma_i6k3S79L2eo2StZSw5qoFcF3PcP4Qy-rMRnTmpEHXtmMjYcnlUOzkadOxHegvGETlGbi18XKToSLxL4hxE1EQ75Aj_2xyUOGPkV4YgT_55Gv_mqVWxpNaisdjFtKBW7L0dM016r63ZYc-J5GJnFCaky6rrW0O2sixJg" alt="Rahul Sharma" class="w-10 h-10 rounded-full object-cover shrink-0" data-stitch-original-src="a3fc7b99e669f29c===../../images/avatar_rahul.jpg">
+                  <div>
+                    <div class="font-title text-title-sm text-midnight-navy" data-design-text-token="title-sm">Rahul Sharma</div>
+                    <div class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">CEO, TechStartup India</div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Testimonial 2 -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-pure-white border border-light-outline rounded p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+                <p class="font-body text-body-sm text-charcoal" data-design-text-token="body-sm">
+                  &#34;Their Quora answers brought us leads with conversion rates 3x higher than our paid ads.&#34;
+                </p>
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDkpHuX6b0tkUNH3ysB1rUjPQmcGDWVbZPCZgoiYIhUYUYYkfzZT8kE8HbWIciwbLTUoxS9yFuVNk5kbHy7KLjwdM3_cjPiRkRs_2BCFPZekM16e81Ung4xB2uD3WFYLJ0M-gf3TdCHuxhSvPuPMKTCEu-gU3QGVGOOsqdOkm3OWbiLUPXMg5G2qwbxPxihoJIW4-39H58fLEu0A-nrNXOgFsFnxoQrAoYwe1XrPGgiCE_DYpOVqg" alt="Priya Menon" class="w-10 h-10 rounded-full object-cover shrink-0" data-stitch-original-src="f0bcfffddca6939b===../../images/avatar_priya.jpg">
+                  <div>
+                    <div class="font-title text-title-sm text-midnight-navy" data-design-text-token="title-sm">Priya Menon</div>
+                    <div class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">Marketing Head, E-Commerce Brand</div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Testimonial 3 -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-pure-white border border-light-outline rounded p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+                <p class="font-body text-body-sm text-charcoal" data-design-text-token="body-sm">
+                  &#34;The Wikipedia strategy gave our brand the credibility boost we needed.&#34;
+                </p>
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAwCbbkLhT96r4hqJItVLg3usSPCU9RltpPzWOPZ-qwEIjGOGc_Zh3MqyJpFvBK3vooWRXYno3C3bGBIDs4_Tyg4d1v9mSBGbSpNHioLI439AcV8FYOBpwoI1te2stmk7PhzwjqAGu9CmtMGSb6zkjkaG19I6sC8uZfjeP2m6UCdcIkcdaOFGuuNdlgrmCJOu9n2_FCj9D5mXmdF1e-AWr2w27V7mnQcie36lF2PPMPTQ1i_XdQ" alt="Arjun Patel" class="w-10 h-10 rounded-full object-cover shrink-0" data-stitch-original-src="47cc6dfffe7e9e7e===../../images/avatar_arjun.jpg">
+                  <div>
+                    <div class="font-title text-title-sm text-midnight-navy" data-design-text-token="title-sm">Arjun Patel</div>
+                    <div class="font-body text-body-sm text-muted-ink" data-design-text-token="body-sm">Founder, SaaS Platform</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Right Dark Navy CTA with Architectural Building Photo -->
+          <div id="contact" class="lg:col-span-4 relative bg-midnight-navy text-pure-white p-gutter-xl flex flex-col justify-center overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDfbtGMegjZdsGU-Rh2ICaf5MtWjE4V_y7E72CJvPSohVsZugXO2-D6Zzr-5B8B75WjAsZ-YnDPSMokpLzK9B5wbvx9GAZvZNwCxxc2z1J96wxEFWYalRzijAL9KHaqYjA25GSaOBNo4RZOCipKddzTMYJdqswuDgDm1hw8uK-tsLAqzU6HtsP2xs2x8SKZz2yRpQas3hKqMBa1oixzXg3PE9QMGlZgfmUmSnhrV3fDotedlt65RXMCyZluTA" alt="Modern architectural glass corporate building against midnight navy sky" class="absolute inset-0 w-full h-full object-cover opacity-55" data-stitch-original-src="479196928856bb4e===../../images/cta_building_dark.jpg">
+            <div class="absolute inset-0 bg-gradient-to-r from-midnight-navy via-midnight-navy/90 to-midnight-navy/40"></div>
+            <div class="relative z-10 space-y-gutter-md">
+              <span class="font-label text-label-sm uppercase text-dark-on-surface-muted block" data-design-text-token="label-sm">READY TO TAKE THE NEXT STEP?</span>
+              <h2 class="font-headline text-headline-md text-pure-white text-balance" data-design-text-token="headline-md">
+                Accelerate Your Growth with <span class="italic text-cobalt-tint">Ispier.</span>
+              </h2>
+              <p class="font-body text-body-sm text-dark-on-surface-muted" data-design-text-token="body-sm">
+                Partner with our international digital strategy team to turn organic authority into compounding revenue.
+              </p>
+              <div class="pt-gutter-xs">
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-gutter-sm rounded-full bg-pure-white text-midnight-navy px-gutter-lg py-2.5 font-label text-label-md hover:bg-cobalt-blue hover:text-pure-white transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Book a Free Strategy Call</span>
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-midnight-navy text-pure-white border-t border-dark-outline">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-dark-outline">
+          <!-- Brand Description -->
+          <div class="lg:col-span-4 space-y-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect x="3" y="15" width="4" height="9" rx="1" fill="#1554C8"></rect>
+                <rect x="10" y="10" width="4" height="14" rx="1" fill="#1554C8"></rect>
+                <rect x="17" y="5" width="4" height="19" rx="1" fill="#FFFFFF"></rect>
+              </svg>
+              <span class="font-headline text-headline-sm text-pure-white" data-design-text-token="headline-sm">Ispier</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-muted max-w-xs" data-design-text-token="body-sm">
+              Ispier Tech Pvt Ltd helps ambitious brands scale through strategic Reddit marketing, Quora authority, Wikipedia strategy, and organic SEO.
+            </p>
+          </div>
+
+          <!-- Services Links -->
+          <div class="lg:col-span-3 space-y-gutter-sm">
+            <h3 class="font-label text-label-sm uppercase text-dark-on-surface-muted" data-design-text-token="label-sm">SERVICES</h3>
+            <ul class="space-y-2 font-body text-body-sm text-pure-white">
+              <li><a href="#services" class="hover:text-cobalt-tint transition-colors" data-design-text-token="body-sm">Reddit Marketing</a></li>
+              <li><a href="#services" class="hover:text-cobalt-tint transition-colors" data-design-text-token="body-sm">Quora Marketing</a></li>
+              <li><a href="#services" class="hover:text-cobalt-tint transition-colors" data-design-text-token="body-sm">Wikipedia Strategy</a></li>
+              <li><a href="#services" class="hover:text-cobalt-tint transition-colors" data-design-text-token="body-sm">SEO Services</a></li>
+            </ul>
+          </div>
+
+          <!-- Company Links -->
+          <div class="lg:col-span-2 space-y-gutter-sm">
+            <h3 class="font-label text-label-sm uppercase text-dark-on-surface-muted" data-design-text-token="label-sm">COMPANY</h3>
+            <ul class="space-y-2 font-body text-body-sm text-pure-white">
+              <li><a href="#impact" class="hover:text-cobalt-tint transition-colors" data-design-text-token="body-sm">About Us</a></li>
+              <li><a href="#pricing" class="hover:text-cobalt-tint transition-colors" data-design-text-token="body-sm">Pricing</a></li>
+              <li><a href="#testimonials" class="hover:text-cobalt-tint transition-colors" data-design-text-token="body-sm">Testimonials</a></li>
+              <li><a href="#contact" class="hover:text-cobalt-tint transition-colors" data-design-text-token="body-sm">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Information -->
+          <div class="lg:col-span-3 space-y-gutter-sm">
+            <h3 class="font-label text-label-sm uppercase text-dark-on-surface-muted" data-design-text-token="label-sm">CONTACT</h3>
+            <ul class="space-y-2 font-body text-body-sm text-dark-on-surface-muted">
+              <li data-design-text-token="body-sm">hello@ispier.com</li>
+              <li data-design-text-token="body-sm">+91 80 4123 8910</li>
+              <li data-design-text-token="body-sm">Ispier Tech Pvt Ltd, Bengaluru, India</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md font-body text-body-sm text-dark-on-surface-muted">
+          <span data-design-text-token="body-sm">© 2026 Ispier Tech Pvt Ltd. All rights reserved.</span>
+          <div class="flex items-center gap-gutter-lg">
+            <a href="#top" class="hover:text-pure-white transition-colors" data-design-text-token="body-sm">Privacy Policy</a>
+            <a href="#top" class="hover:text-pure-white transition-colors" data-design-text-token="body-sm">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
