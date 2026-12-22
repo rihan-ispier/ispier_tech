@@ -4,7 +4,7 @@ import { originGuard } from '../middlewares/security.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { auditCtx } from '../services/audit.service.js';
 import * as auth from '../services/auth.service.js';
-import { loginBody, registerBody } from './schemas.js';
+import { joinBody, loginBody, registerBody } from './schemas.js';
 
 export const REFRESH_COOKIE = 'rt';
 const cookiePath = '/api/v1/auth';
@@ -33,6 +33,13 @@ export function authRouter(limiters: { auth: import('express').RequestHandler; a
   r.post('/register', limiters.authIp, asyncHandler(async (req, res) => {
     const b = registerBody.parse(req.body);
     const s = await auth.registerCompany(b, auditCtx(req));
+    setRefreshCookie(res, s.refreshToken, s.refreshExpiresAt);
+    res.status(201).json(sessionBody(s));
+  }));
+
+  r.post('/join', limiters.authIp, asyncHandler(async (req, res) => {
+    const b = joinBody.parse(req.body);
+    const s = await auth.joinCompany(b, auditCtx(req));
     setRefreshCookie(res, s.refreshToken, s.refreshExpiresAt);
     res.status(201).json(sessionBody(s));
   }));

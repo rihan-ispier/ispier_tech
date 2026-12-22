@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
+import { CalendarDays, CheckSquare, Clock, DoorOpen, Users, Wrench } from 'lucide-react'
 import { useAuth } from '../auth/AuthContext'
 import { useOffice } from '../auth/OfficeContext'
 import { Badge, Card, EmptyState, ErrorState, Loading, PageHeader, statusTone } from '../components/ui'
@@ -7,12 +8,15 @@ import { api } from '../lib/api'
 import { fmtRange, hours, todayIn, untilExpiry } from '../lib/time'
 import { ROLE_LABEL, type AppUser, type AuditItem, type Booking, type Equipment, type Paged, type Room, type Usage } from '../lib/types'
 
-function Stat({ label, value, to, hint }: { label: string; value: string | number; to?: string; hint?: string }) {
+function Stat({ label, value, to, hint, icon: Icon }: { label: string; value: string | number; to?: string; hint?: string; icon?: React.ComponentType<{ className?: string }> }) {
   const inner = (
-    <Card className="p-4 transition hover:shadow-md">
-      <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">{label}</p>
-      <p className="mt-1 text-2xl font-semibold tabular-nums text-zinc-900">{value}</p>
-      {hint && <p className="mt-0.5 text-xs text-zinc-500">{hint}</p>}
+    <Card className="p-4 transition hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">{label}</p>
+        {Icon && <Icon className="size-4 text-brand-600 dark:text-brand-400" />}
+      </div>
+      <p className="mt-1.5 text-2xl font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">{value}</p>
+      {hint && <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{hint}</p>}
     </Card>
   )
   return to ? <Link to={to}>{inner}</Link> : inner
@@ -94,20 +98,20 @@ export default function Dashboard() {
         subtitle={<>Signed in as <Badge tone="indigo">{ROLE_LABEL[role]}</Badge>{office && <> · working in {office.name}</>}</>}
       />
 
-      <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Total rooms" value={totalRooms} to="/rooms" hint={office ? `${availableRooms} available in ${office.name}` : undefined} />
-        <Stat label="Total equipment" value={totalEquipment} to="/equipment" hint="Inventory in active office" />
+      <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
+        <Stat icon={DoorOpen} label="Total rooms" value={totalRooms} to="/rooms" hint={office ? `${availableRooms} available in ${office.name}` : undefined} />
+        <Stat icon={Wrench} label="Total equipment" value={totalEquipment} to="/equipment" hint="Inventory in active office" />
         {role !== 'auditor' && (
-          <Stat label="My upcoming" value={myUpcoming.data?.total ?? '—'} to="/bookings" hint="Pending & confirmed" />
+          <Stat icon={CalendarDays} label="My upcoming" value={myUpcoming.data?.total ?? '—'} to="/bookings" hint="Pending & confirmed" />
         )}
         {(approver || role === 'auditor') && (
-          <Stat label="Pending approvals" value={pending.data?.total ?? '—'} to="/approvals" hint="24h hold window" />
+          <Stat icon={CheckSquare} label="Pending approvals" value={pending.data?.total ?? '—'} to="/approvals" hint="24h hold window" />
         )}
         {role === 'member' && usage.data && usage.data.limitSeconds !== null && (
-          <Stat label="Weekly allowance" value={`${hours(usage.data.usedSeconds)} / ${hours(usage.data.limitSeconds)}`} hint="Mon–Sun, office time" />
+          <Stat icon={Clock} label="Weekly allowance" value={`${hours(usage.data.usedSeconds)} / ${hours(usage.data.limitSeconds)}`} hint="Mon–Sun, office time" />
         )}
         {(role === 'admin' || role === 'auditor') && (
-          <Stat label="Users" value={users.data?.total ?? '—'} to="/users" />
+          <Stat icon={Users} label="Users" value={users.data?.total ?? '—'} to="/users" />
         )}
       </div>
 

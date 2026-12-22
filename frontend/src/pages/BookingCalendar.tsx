@@ -25,9 +25,10 @@ export default function BookingCalendar({ type }: { type: 'room' | 'equipment' }
   const toast = useToast()
   const [view, setView] = useState<ViewMode>('week')
   const [anchorDate, setAnchorDate] = useState<string | null>(null)
-  const [resourceId, setResourceId] = useState<string>('')
+  const [resourceId, setResourceId] = useState<string>('all')
   const [slot, setSlot] = useState<Slot | null>(null)
   const [selectedBooking, setSelectedBooking] = useState<SelectedBooking | null>(null)
+  const [dayPanelDate, setDayPanelDate] = useState<string | null>(null)
   const canBook = me!.role !== 'auditor'
 
   const zone = office?.timezone ?? 'UTC'
@@ -50,7 +51,9 @@ export default function BookingCalendar({ type }: { type: 'room' | 'equipment' }
   if (!office) return <EmptyState title="No office selected" hint="An admin needs to create an office before anything can be booked." />
 
   const resources = q.data?.resources ?? []
-  const selected = resources.find((r) => r.id === resourceId) ?? resources[0]
+  const isAll = resourceId === 'all'
+  const selected = isAll ? resources[0] : (resources.find((r) => r.id === resourceId) ?? resources[0])
+  const visibleResources = isAll ? resources : (selected ? [selected] : [])
   const label = type === 'room' ? 'Rooms' : 'Equipment'
 
   const stepDate = (dir: -1 | 1) => {
@@ -96,17 +99,30 @@ export default function BookingCalendar({ type }: { type: 'room' | 'equipment' }
       ) : (
         <>
           <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label={label}>
+            <button
+              role="tab"
+              aria-selected={isAll}
+              onClick={() => setResourceId('all')}
+              className={cx(
+                'rounded-full border px-3.5 py-1.5 text-sm transition',
+                isAll
+                  ? 'border-brand-600 bg-brand-50 font-medium text-brand-700 shadow-sm dark:bg-brand-900/40 dark:text-brand-200'
+                  : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300',
+              )}
+            >
+              All {label.toLowerCase()}
+            </button>
             {resources.map((r) => (
               <button
                 key={r.id}
                 role="tab"
-                aria-selected={r.id === selected?.id}
+                aria-selected={!isAll && r.id === selected?.id}
                 onClick={() => setResourceId(r.id)}
                 className={cx(
                   'rounded-full border px-3.5 py-1.5 text-sm transition',
-                  r.id === selected?.id
-                    ? 'border-brand-600 bg-brand-50 font-medium text-brand-700 shadow-sm'
-                    : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50',
+                  !isAll && r.id === selected?.id
+                    ? 'border-brand-600 bg-brand-50 font-medium text-brand-700 shadow-sm dark:bg-brand-900/40 dark:text-brand-200'
+                    : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300',
                 )}
               >
                 {r.name}
@@ -115,7 +131,7 @@ export default function BookingCalendar({ type }: { type: 'room' | 'equipment' }
             ))}
           </div>
 
-          {selected && <ResourceInfo r={selected} office={office} type={type} />}
+          {!isAll && selected && <ResourceInfo r={selected} office={office} type={type} />}
 
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -163,13 +179,14 @@ export default function BookingCalendar({ type }: { type: 'room' | 'equipment' }
 
           {selected && view === 'month' && (
             <MonthGrid
-              resource={selected}
+              resources={visibleResources}
+              showResourceName={isAll}
               zone={zone}
               anchorDate={currentAnchor}
-              onSelectDay={(isoDate) => {
-                setAnchorDate(isoDate)
-                setView('day')
-              }}
+              canBook={canBook}
+              onOpenDay={(isoDate) => setDayPanelDate(isoDate)}
+              onNewBooking={(isoDate) => (canBook ? setSlot({ date: isoDate, start: '09:00', end: '10:00' }) : toast('Auditors have read-only access', 'err'))}
+              onSelectBooking={(block, res) => setSelectedBooking({ block, resource: res })}
             />
           )}
 
@@ -187,6 +204,25 @@ export default function BookingCalendar({ type }: { type: 'room' | 'equipment' }
           resource={selectedBooking.resource}
           block={selectedBooking.block}
           onClose={() => setSelectedBooking(null)}
+        />
+      )}
+
+      {dayPanelDate && (
+        <DayPanelModal
+          date={dayPanelDate}
+          zone={zone}
+          resources={visibleResources}
+          canBook={canBook}
+          onNewBooking={() => {
+            const d = dayPanelDate
+            setDayPanelDate(null)
+            setSlot({ date: d, start: '09:00', end: '10:00' })
+          }}
+          onSelectBooking={(block, res) => {
+            setDayPanelDate(null)
+            setSelectedBooking({ block, resource: res })
+          }}
+          onClose={() => setDayPanelDate(null)}
         />
       )}
     </>
@@ -370,13 +406,33 @@ function TimeGrid({
   )
 }
 
+function collectDayBookings(resources: AvailabilityResource[], d: DateTime, zone: string) {
+  const ds = d.startOf('day')
+  const de = ds.plus({ days: 1 })
+  const out: Array<{ block: BusyBlock; resource: AvailabilityResource }> = []
+  for (const res of resources) {
+    for (const b of res.busy) {
+      if (b.status === 'cancelled' || b.status === 'rejected' || b.status === 'expired') continue
+      if (DateTime.fromISO(b.endsAt, { zone }) > ds && DateTime.fromISO(b.startsAt, { zone }) < de) {
+        out.push({ block: b, resource: res })
+      }
+    }
+  }
+  out.sort((a, b) => a.block.startsAt.localeCompare(b.block.startsAt))
+  return out
+}
+
 function MonthGrid({
-  resource, zone, anchorDate, onSelectDay,
+  resources, showResourceName, zone, anchorDate, canBook, onOpenDay, onNewBooking, onSelectBooking,
 }: {
-  resource: AvailabilityResource
+  resources: AvailabilityResource[]
+  showResourceName: boolean
   zone: string
   anchorDate: string
-  onSelectDay: (isoDate: string) => void
+  canBook: boolean
+  onOpenDay: (isoDate: string) => void
+  onNewBooking: (isoDate: string) => void
+  onSelectBooking: (block: BusyBlock, resource: AvailabilityResource) => void
 }) {
   const first = DateTime.fromISO(anchorDate, { zone }).startOf('month')
   const startOffset = (first.weekday - 1 + 7) % 7
@@ -387,54 +443,191 @@ function MonthGrid({
   const today = todayIn(zone)
 
   return (
-    <Card className="overflow-hidden">
-      <div className="grid grid-cols-7 border-b border-zinc-200 bg-zinc-50 text-center text-xs font-medium text-zinc-500">
+    <Card className="overflow-hidden dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="grid grid-cols-7 border-b border-zinc-200 bg-zinc-50 text-center text-xs font-medium text-zinc-500 dark:border-zinc-800 dark:bg-zinc-800/60 dark:text-zinc-400">
         {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => (
           <div key={d} className="py-2">{d}</div>
         ))}
       </div>
-      <div className="grid grid-cols-7 divide-x divide-y divide-zinc-100">
+      <div className="grid grid-cols-7 divide-x divide-y divide-zinc-100 dark:divide-zinc-800">
         {cells.map((d, idx) => {
-          if (!d) return <div key={`empty-${idx}`} className="min-h-24 bg-zinc-50/40" />
+          if (!d) return <div key={`empty-${idx}`} className="min-h-20 bg-zinc-50/40 dark:bg-zinc-950/30 sm:min-h-28" />
           const iso = d.toISODate()!
-          const dayBookings = resource.busy.filter((b) => {
-            const ds = d.startOf('day')
-            const de = ds.plus({ days: 1 })
-            return DateTime.fromISO(b.holdEndsAt) > ds && DateTime.fromISO(b.startsAt) < de
-          })
+          const isPast = iso < today
+          const isWeekend = d.weekday >= 6
+          const dayBookings = collectDayBookings(resources, d, zone)
+
           return (
-            <button
+            <div
               key={iso}
-              onClick={() => onSelectDay(iso)}
+              role="button"
+              tabIndex={0}
+              aria-label={`${d.toFormat('d LLLL')}, ${dayBookings.length} booking${dayBookings.length === 1 ? '' : 's'}`}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') onOpenDay(iso)
+              }}
+              onClick={() => {
+                if (!isPast && canBook && dayBookings.length === 0) onNewBooking(iso)
+                else onOpenDay(iso)
+              }}
               className={cx(
-                'flex min-h-24 flex-col items-start p-2 text-left transition hover:bg-brand-50/40',
-                iso === today && 'bg-brand-50/50',
+                'group relative flex min-h-20 flex-col items-start p-1.5 text-left transition sm:min-h-28 sm:p-2',
+                isWeekend && 'bg-zinc-50/60 dark:bg-zinc-900/60',
+                isPast && 'opacity-55',
+                iso === today && 'bg-brand-50/50 ring-1 ring-inset ring-brand-300 dark:bg-brand-900/20 dark:ring-brand-700',
+                'cursor-pointer hover:bg-brand-50/40 dark:hover:bg-zinc-800/60',
               )}
             >
-              <span className={cx('text-xs font-semibold', iso === today ? 'text-brand-700' : 'text-zinc-700')}>
-                {d.toFormat('d LLL')}
-              </span>
-              <div className="mt-1 w-full space-y-1">
-                {dayBookings.slice(0, 3).map((b, i) => (
-                  <div
-                    key={b.id ?? i}
-                    className={cx(
-                      'truncate rounded px-1.5 py-0.5 text-[10px] font-medium',
-                      b.status === 'pending' ? 'bg-amber-100 text-amber-900' : 'bg-brand-600 text-white',
-                    )}
+              <div className="flex w-full items-center justify-between gap-1">
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); onOpenDay(iso) }}
+                  className={cx(
+                    'rounded px-1 text-xs font-semibold hover:underline',
+                    iso === today ? 'text-brand-700 dark:text-brand-300' : 'text-zinc-700 dark:text-zinc-300',
+                  )}
+                >
+                  {d.toFormat('d')}
+                </button>
+                {!isPast && canBook && (
+                  <button
+                    type="button"
+                    aria-label={`New booking on ${d.toFormat('d LLLL')}`}
+                    onClick={(e) => { e.stopPropagation(); onNewBooking(iso) }}
+                    className="hidden rounded px-1 text-xs font-medium text-brand-700 opacity-0 transition hover:bg-brand-100 group-hover:opacity-100 sm:inline-block dark:text-brand-300 dark:hover:bg-brand-900/40"
                   >
-                    {DateTime.fromISO(b.startsAt, { zone }).toFormat('HH:mm')} {b.mine ? (b.title ?? 'Booked') : 'Reserved'}
-                  </div>
-                ))}
-                {dayBookings.length > 3 && (
-                  <p className="text-[10px] text-zinc-500">+{dayBookings.length - 3} more</p>
+                    +
+                  </button>
                 )}
               </div>
-            </button>
+
+              {/* Mobile (<640px): colored dots */}
+              {dayBookings.length > 0 && (
+                <div className="mt-1.5 flex items-center gap-1 sm:hidden">
+                  {dayBookings.slice(0, 3).map(({ block: b }, i) => (
+                    <span
+                      key={b.id ?? i}
+                      className={cx(
+                        'size-2 rounded-full',
+                        b.status === 'pending' ? 'bg-amber-500' : b.mine ? 'bg-brand-600' : 'bg-zinc-400',
+                      )}
+                    />
+                  ))}
+                  {dayBookings.length > 3 && <span className="text-[10px] text-zinc-500">+{dayBookings.length - 3}</span>}
+                </div>
+              )}
+
+              {/* Desktop / Tablet: compact chips */}
+              <div className="mt-1 hidden w-full space-y-1 sm:block">
+                {dayBookings.slice(0, 3).map(({ block: b, resource: res }, i) => {
+                  const s = DateTime.fromISO(b.startsAt, { zone }).toFormat('HH:mm')
+                  const e = DateTime.fromISO(b.endsAt, { zone }).toFormat('HH:mm')
+                  const text = b.status === 'pending' ? 'Pending' : b.mine ? (b.title ?? 'Booked') : 'Booked'
+                  const label = showResourceName ? `${s}–${e} ${res.name}: ${text}` : `${s}–${e} ${text}`
+                  return (
+                    <button
+                      key={b.id ?? `${b.startsAt}-${i}`}
+                      type="button"
+                      title={label}
+                      onClick={(ev) => { ev.stopPropagation(); onSelectBooking(b, res) }}
+                      className={cx(
+                        'block w-full truncate rounded px-1.5 py-0.5 text-left text-[10px] font-medium transition hover:brightness-95',
+                        i === 2 && 'hidden lg:block',
+                        b.status === 'pending'
+                          ? 'hatch border border-amber-500 bg-amber-100 text-amber-950'
+                          : b.mine
+                            ? 'bg-brand-600 text-white'
+                            : 'bg-zinc-200 text-zinc-800 dark:bg-zinc-700 dark:text-zinc-200',
+                      )}
+                    >
+                      {label}
+                    </button>
+                  )
+                })}
+                {dayBookings.length > 2 && (
+                  <button
+                    type="button"
+                    onClick={(e) => { e.stopPropagation(); onOpenDay(iso) }}
+                    className="block text-[10px] font-medium text-brand-700 hover:underline lg:hidden dark:text-brand-300"
+                  >
+                    +{dayBookings.length - 2} more
+                  </button>
+                )}
+                {dayBookings.length > 3 && (
+                  <button
+                    type="button"
+                    onClick={(e) => { e.stopPropagation(); onOpenDay(iso) }}
+                    className="hidden text-[10px] font-medium text-brand-700 hover:underline lg:block dark:text-brand-300"
+                  >
+                    +{dayBookings.length - 3} more
+                  </button>
+                )}
+              </div>
+            </div>
           )
         })}
       </div>
     </Card>
+  )
+}
+
+function DayPanelModal({
+  date, zone, resources, canBook, onNewBooking, onSelectBooking, onClose,
+}: {
+  date: string
+  zone: string
+  resources: AvailabilityResource[]
+  canBook: boolean
+  onNewBooking: () => void
+  onSelectBooking: (block: BusyBlock, resource: AvailabilityResource) => void
+  onClose: () => void
+}) {
+  const dt = DateTime.fromISO(date, { zone })
+  const dayBookings = collectDayBookings(resources, dt, zone)
+  const isPast = date < todayIn(zone)
+
+  return (
+    <Modal
+      open
+      onClose={onClose}
+      title={dt.toFormat('cccc, d LLLL yyyy')}
+      footer={
+        <>
+          {!isPast && canBook && <Button variant="primary" onClick={onNewBooking}>+ New booking</Button>}
+          <Button onClick={onClose}>Close</Button>
+        </>
+      }
+    >
+      {dayBookings.length === 0 ? (
+        <p className="text-sm text-zinc-500">No bookings on this day.</p>
+      ) : (
+        <ul className="max-h-80 space-y-2 overflow-y-auto">
+          {dayBookings.map(({ block: b, resource: res }, i) => {
+            const s = DateTime.fromISO(b.startsAt, { zone }).toFormat('HH:mm')
+            const e = DateTime.fromISO(b.endsAt, { zone }).toFormat('HH:mm')
+            return (
+              <li key={b.id ?? i}>
+                <button
+                  type="button"
+                  onClick={() => onSelectBooking(b, res)}
+                  className="flex w-full items-center justify-between gap-3 rounded-lg border border-zinc-200 px-3 py-2 text-left text-sm transition hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate font-medium text-zinc-900 dark:text-zinc-100">
+                      {b.mine ? (b.title ?? 'Your booking') : 'Booked'}
+                    </p>
+                    <p className="truncate text-xs text-zinc-500">
+                      {s}–{e} ({zoneAbbr(zone)}) · {res.name}
+                    </p>
+                  </div>
+                  <Badge tone={b.status === 'confirmed' ? 'green' : 'amber'}>{b.status}</Badge>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </Modal>
   )
 }
 

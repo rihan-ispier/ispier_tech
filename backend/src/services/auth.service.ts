@@ -1,5 +1,5 @@
 import bcrypt from 'bcrypt';
-import { randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import type { PoolClient } from 'pg';
 import { env } from '../config/env.js';
 import { signAccessToken } from '../middlewares/auth.js';
@@ -19,8 +19,24 @@ export interface SessionUser {
   email: string;
   name: string;
   role: Role;
+  requestedRole?: Role | null;
 }
-const toSessionUser = (r: any): SessionUser => ({ id: r.id, companyId: r.company_id, email: r.email, name: r.name, role: r.role });
+const toSessionUser = (r: any): SessionUser => ({
+  id: r.id,
+  companyId: r.company_id,
+  email: r.email,
+  name: r.name,
+  role: r.role,
+  requestedRole: r.requested_role ?? null,
+});
+
+export function generateJoinCode(): string {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes = randomBytes(12);
+  let out = '';
+  for (let i = 0; i < 12; i++) out += chars[bytes[i]! % chars.length];
+  return out;
+}
 
 export interface Session {
   user: SessionUser;
@@ -53,7 +69,8 @@ export async function registerCompany(
   const passwordHash = await hashPassword(input.password);
   try {
     return await withTx(async (c) => {
-      const co = (await query(`INSERT INTO companies (name) VALUES ($1) RETURNING id`, [input.companyName.trim()], c)).rows[0];
+      const joinCode = generateJoinCode();
+      const co = (await query(`INSERT INTO companies (name, join_code) VALUES ($1, $2) RETURNING id`, [input.companyName.trim(), joinCode], c)).rows[0];
       const u = (
         await query(
           `INSERT INTO users (company_id, email, name, password_hash, role) VALUES ($1,$2,$3,$4,'admin')
@@ -64,6 +81,50 @@ export async function registerCompany(
       ).rows[0];
       const user = toSessionUser(u);
       await audit(c, { companyId: co.id, actorId: user.id, action: 'company.registered', entityType: 'company', entityId: co.id, metadata: { adminEmail: user.email } }, ctx);
+      return startSession(c, user, ctx);
+    });
+  } catch (e) {
+    if (isPgError(e, '23505', 'users_email_uq')) throw conflict('email_taken', 'An account with this email already exists');
+    throw e;
+  }
+}
+
+export async function joinCompany(
+  input: { name: string; email: string; password: string; joinCode: string; role: 'member' | 'team_lead' | 'site_manager' | 'auditor' },
+  ctx: AuditCtx,
+): Promise<Session> {
+  const code = input.joinCode.trim().toUpperCase();
+  const co = (await query(`SELECT id FROM companies WHERE join_code = $1`, [code])).rows[0];
+  if (!co) {
+    throw unauthorized('Invalid company join code', 'invalid_join_code');
+  }
+  const grantedRole: Role = input.role === 'member' || input.role === 'team_lead' ? input.role : 'member';
+  const requestedRole: Role | null = input.role === 'site_manager' || input.role === 'auditor' ? input.role : null;
+  const passwordHash = await hashPassword(input.password);
+  try {
+    return await withTx(async (c) => {
+      const u = (
+        await query(
+          `INSERT INTO users (company_id, email, name, password_hash, role, requested_role)
+           VALUES ($1,$2,$3,$4,$5,$6)
+           RETURNING id, company_id, email, name, role, requested_role`,
+          [co.id, input.email.trim().toLowerCase(), input.name.trim(), passwordHash, grantedRole, requestedRole],
+          c,
+        )
+      ).rows[0];
+      const user = toSessionUser(u);
+      await audit(
+        c,
+        {
+          companyId: co.id,
+          actorId: user.id,
+          action: 'user.joined',
+          entityType: 'user',
+          entityId: user.id,
+          metadata: { grantedRole, requestedRole },
+        },
+        ctx,
+      );
       return startSession(c, user, ctx);
     });
   } catch (e) {

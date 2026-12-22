@@ -51,6 +51,21 @@ export function apiRouter() {
     await users.adminResetPassword(user(req), id, S.resetPasswordBody.parse(req.body).password, auditCtx(req));
     res.status(204).end();
   }));
+  r.post('/users/:id/role-request', requireRole('admin'), asyncHandler(async (req, res) => {
+    const { id } = S.idParam.parse(req.params);
+    const b = S.roleDecisionBody.parse(req.body);
+    res.json(await users.decideRoleRequest(user(req), id, b.decision, auditCtx(req)));
+  }));
+
+  r.get('/company/join-code', requireRole('admin'), asyncHandler(async (req, res) => {
+    res.json(await users.getCompanyJoinCode(user(req).companyId));
+  }));
+  r.post('/company/join-code/regenerate', requireRole('admin'), asyncHandler(async (req, res) => {
+    res.json(await users.regenerateJoinCode(user(req), auditCtx(req)));
+  }));
+  r.delete('/company/join-code', requireRole('admin'), asyncHandler(async (req, res) => {
+    res.json(await users.disableJoinCode(user(req), auditCtx(req)));
+  }));
 
   // ---------------------------------------------------------------- offices
   r.get('/offices', asyncHandler(async (req, res) => {

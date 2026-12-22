@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '../auth/AuthContext'
 import { Badge, Button, Card, Field, InlineError, PageHeader, inputCls, useToast } from '../components/ui'
 import { api, errorDetails, setAccessToken, type SessionResponse } from '../lib/api'
@@ -35,7 +35,54 @@ export default function Settings() {
           <Button variant="primary" loading={password.isPending} disabled={!pw.currentPassword || pw.newPassword.length < 10} onClick={() => password.mutate()}>Change password</Button>
         </Card>
         <Card className="p-5"><h2 className="text-sm font-semibold">Session</h2><p className="mt-1 text-sm text-zinc-500">Signing out ends this session on this device.</p><Button className="mt-3" onClick={() => void logout()}>Sign out</Button></Card>
+        {me!.role === 'admin' && <CompanyJoinCodeCard />}
       </div>
     </>
+  )
+}
+
+function CompanyJoinCodeCard() {
+  const qc = useQueryClient()
+  const toast = useToast()
+  const q = useQuery({ queryKey: ['company', 'join-code'], queryFn: () => api.get<{ joinCode: string | null }>('/company/join-code') })
+  const regen = useMutation({
+    mutationFn: () => api.post<{ joinCode: string | null }>('/company/join-code/regenerate'),
+    onSuccess: () => { toast('Join code regenerated'); void qc.invalidateQueries({ queryKey: ['company', 'join-code'] }) },
+  })
+  const disable = useMutation({
+    mutationFn: () => api.del<{ joinCode: string | null }>('/company/join-code'),
+    onSuccess: () => { toast('Join code disabled'); void qc.invalidateQueries({ queryKey: ['company', 'join-code'] }) },
+  })
+
+  const code = q.data?.joinCode
+  return (
+    <Card className="space-y-4 p-5">
+      <div>
+        <h2 className="text-sm font-semibold">Company</h2>
+        <p className="mt-1 text-xs text-zinc-500">Share this join code with colleagues so they can sign up and join your company.</p>
+      </div>
+      {q.isLoading ? (
+        <p className="text-sm text-zinc-500">Loading…</p>
+      ) : code ? (
+        <div className="flex items-center gap-2">
+          <code className="rounded-md border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-mono text-sm font-semibold tracking-wider text-zinc-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100">
+            {code}
+          </code>
+          <Button size="sm" onClick={() => { void navigator.clipboard?.writeText(code); toast('Copied join code') }}>Copy</Button>
+        </div>
+      ) : (
+        <p className="text-sm text-amber-700">Join code is currently disabled. Regenerate one to allow self-service signups.</p>
+      )}
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" variant="primary" loading={regen.isPending} onClick={() => regen.mutate()}>
+          {code ? 'Regenerate code' : 'Enable & generate code'}
+        </Button>
+        {code && (
+          <Button size="sm" variant="danger" loading={disable.isPending} onClick={() => disable.mutate()}>
+            Disable code
+          </Button>
+        )}
+      </div>
+    </Card>
   )
 }

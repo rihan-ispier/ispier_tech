@@ -8,6 +8,7 @@ interface AuthState {
   loading: boolean
   login: (email: string, password: string) => Promise<void>
   register: (b: { companyName: string; name: string; email: string; password: string }) => Promise<void>
+  join: (b: { name: string; email: string; password: string; joinCode: string; role: 'member' | 'team_lead' | 'site_manager' | 'auditor' }) => Promise<SessionResponse>
   logout: () => Promise<void>
   reloadMe: () => Promise<void>
 }
@@ -31,6 +32,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     me, loading, reloadMe,
     login: async (email, password) => { await adopt(await api.post<SessionResponse>('/auth/login', { email, password }, false)) },
     register: async (b) => { await adopt(await api.post<SessionResponse>('/auth/register', b, false)) },
+    join: async (b) => {
+      const res = await api.post<SessionResponse>('/auth/join', b, false)
+      await adopt(res)
+      return res
+    },
     logout: async () => {
       try { await api.post('/auth/logout', {}, false) } finally { setAccessToken(null); setMe(null); qc.clear() }
     },

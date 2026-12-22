@@ -9,7 +9,7 @@ export type ResourceStatus = 'available' | 'maintenance' | 'inactive'
 export interface Office { id: string; name: string; city: string; country?: string | null; timezone: string; currency?: string | null; isActive: boolean; managerIds: string[] }
 export interface Room { id: string; officeId: string; name: string; capacity: number; description: string | null; isActive: boolean; status?: ResourceStatus; createdAt?: string; updatedAt?: string }
 export interface Equipment { id: string; officeId: string; name: string; type: string; requiresApproval: boolean; description: string | null; totalQuantity?: number; isActive: boolean; status?: ResourceStatus; createdAt?: string; updatedAt?: string }
-export interface AppUser { id: string; email: string; name: string; role: Role; isActive: boolean; createdAt: string }
+export interface AppUser { id: string; email: string; name: string; role: Role; requestedRole?: Role | null; isActive: boolean; createdAt: string }
 export type BookingStatus = 'pending' | 'confirmed' | 'rejected' | 'cancelled' | 'expired'
 export interface Booking {
   id: string; officeId: string; officeName: string; timezone: string

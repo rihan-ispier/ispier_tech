@@ -1,7 +1,7 @@
 import { isPgError, query, withTx, pool } from '../db/pool.js';
 import { conflict, notFound, unprocessable } from '../utils/errors.js';
 import { audit, type AuditCtx, type Page } from './audit.service.js';
-import { hashPassword, revokeAllSessions } from './auth.service.js';
+import { generateJoinCode, hashPassword, revokeAllSessions } from './auth.service.js';
 import { managedOfficeIds, type AuthUser, type Role } from './permissions.js';
 
 const publicUser = (r: any) => ({
@@ -9,6 +9,7 @@ const publicUser = (r: any) => ({
   email: r.email,
   name: r.name,
   role: r.role as Role,
+  requestedRole: (r.requested_role ?? null) as Role | null,
   isActive: r.is_active,
   createdAt: r.created_at,
 });
@@ -128,3 +129,59 @@ export async function adminResetPassword(admin: AuthUser, id: string, password: 
 export const assertRoleAssignable = (role: Role) => {
   if (!['member', 'team_lead', 'site_manager', 'admin', 'auditor'].includes(role)) throw unprocessable('invalid_role', 'Unknown role');
 };
+
+export async function getCompanyJoinCode(companyId: string) {
+  const r = (await query(`SELECT join_code FROM companies WHERE id = $1`, [companyId])).rows[0];
+  if (!r) throw notFound('Company');
+  return { joinCode: (r.join_code ?? null) as string | null };
+}
+
+export async function regenerateJoinCode(admin: AuthUser, ctx: AuditCtx) {
+  const code = generateJoinCode();
+  return withTx(async (c) => {
+    await query(`UPDATE companies SET join_code = $2 WHERE id = $1`, [admin.companyId, code], c);
+    await audit(c, { companyId: admin.companyId, actorId: admin.id, action: 'company.join_code_regenerated', entityType: 'company', entityId: admin.companyId }, ctx);
+    return { joinCode: code };
+  });
+}
+
+export async function disableJoinCode(admin: AuthUser, ctx: AuditCtx) {
+  return withTx(async (c) => {
+    await query(`UPDATE companies SET join_code = NULL WHERE id = $1`, [admin.companyId], c);
+    await audit(c, { companyId: admin.companyId, actorId: admin.id, action: 'company.join_code_disabled', entityType: 'company', entityId: admin.companyId }, ctx);
+    return { joinCode: null as string | null };
+  });
+}
+
+export async function decideRoleRequest(admin: AuthUser, id: string, decision: 'approve' | 'decline', ctx: AuditCtx) {
+  return withTx(async (c) => {
+    const cur = (await query(`SELECT * FROM users WHERE id = $1 AND company_id = $2 FOR UPDATE`, [id, admin.companyId], c)).rows[0];
+    if (!cur) throw notFound('User');
+    if (!cur.requested_role) throw unprocessable('no_pending_request', 'User has no pending role request');
+
+    const requested = cur.requested_role as Role;
+    const nextRole: Role = decision === 'approve' ? requested : (cur.role as Role);
+    const r = (
+      await query(
+        `UPDATE users SET role = $3, requested_role = NULL, updated_at = now()
+          WHERE id = $1 AND company_id = $2 RETURNING *`,
+        [id, admin.companyId, nextRole],
+        c,
+      )
+    ).rows[0];
+
+    await audit(
+      c,
+      {
+        companyId: admin.companyId,
+        actorId: admin.id,
+        action: decision === 'approve' ? 'user.role_request_approved' : 'user.role_request_declined',
+        entityType: 'user',
+        entityId: id,
+        metadata: { requestedRole: requested, grantedRole: nextRole },
+      },
+      ctx,
+    );
+    return publicUser(r);
+  });
+}

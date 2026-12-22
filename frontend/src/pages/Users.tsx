@@ -21,11 +21,36 @@ export default function Users() {
     onSuccess: () => { toast('User updated — changes apply immediately'); void qc.invalidateQueries({ queryKey: ['users'] }) },
     onError: (e) => toast(e instanceof Error ? e.message : 'Update failed', 'err'),
   })
+  const decideRole = useMutation({
+    mutationFn: (v: { id: string; decision: 'approve' | 'decline' }) => api.post<AppUser>(`/users/${v.id}/role-request`, { decision: v.decision }),
+    onSuccess: (_, v) => { toast(v.decision === 'approve' ? 'Role request approved' : 'Role request declined'); void qc.invalidateQueries({ queryKey: ['users'] }) },
+    onError: (e) => toast(e instanceof Error ? e.message : 'Action failed', 'err'),
+  })
+  const pendingRequests = (q.data?.items ?? []).filter((u) => u.requestedRole)
 
   return (
     <>
       <PageHeader title="Users" subtitle={isAdmin ? 'Role changes take effect on the user’s very next request — no sign-out needed.' : 'Read-only view of everyone in your company.'}
         actions={isAdmin ? <Button variant="primary" onClick={() => setCreating(true)}>Add user</Button> : undefined} />
+      {isAdmin && pendingRequests.length > 0 && (
+        <Card className="mb-4 divide-y divide-zinc-100 border-amber-200 bg-amber-50/40 dark:border-amber-800 dark:bg-amber-950/20">
+          <div className="px-4 py-2.5">
+            <h2 className="text-xs font-semibold uppercase tracking-wide text-amber-800 dark:text-amber-300">Pending role requests</h2>
+          </div>
+          {pendingRequests.map((u) => (
+            <div key={u.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm">
+              <div>
+                <p className="font-medium text-zinc-900 dark:text-zinc-100">{u.name} <span className="text-xs text-zinc-500">{u.email}</span></p>
+                <p className="text-xs text-zinc-600 dark:text-zinc-400">Requested <Badge tone="amber">{ROLE_LABEL[u.requestedRole!]}</Badge> (currently {ROLE_LABEL[u.role]})</p>
+              </div>
+              <div className="flex gap-2">
+                <Button size="sm" variant="primary" loading={decideRole.isPending} onClick={() => decideRole.mutate({ id: u.id, decision: 'approve' })}>Approve</Button>
+                <Button size="sm" variant="ghost" loading={decideRole.isPending} onClick={() => decideRole.mutate({ id: u.id, decision: 'decline' })}>Decline</Button>
+              </div>
+            </div>
+          ))}
+        </Card>
+      )}
       <div className="mb-4 flex flex-wrap gap-2">
         <input aria-label="Search users" className={`${inputCls} max-w-xs`} placeholder="Search name or email" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1) }} />
         <select aria-label="Filter by role" className={`${inputCls} w-auto`} value={role} onChange={(e) => { setRole(e.target.value); setPage(1) }}>

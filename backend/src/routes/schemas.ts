@@ -16,7 +16,10 @@ export const password = z
 export const email = z.email().max(320).transform((s) => s.trim().toLowerCase());
 const name = z.string().trim().min(1).max(200);
 
+export const joinRoleSchema = z.enum(['member', 'team_lead', 'site_manager', 'auditor']);
 export const registerBody = z.object({ companyName: name, name, email, password });
+export const joinBody = z.object({ name, email, password, joinCode: z.string().trim().min(1).max(64), role: joinRoleSchema });
+export const roleDecisionBody = z.object({ decision: z.enum(['approve', 'decline']) });
 export const loginBody = z.object({ email: z.string().trim().min(1).max(320), password: z.string().min(1).max(200) });
 export const changePasswordBody = z.object({ currentPassword: z.string().min(1).max(200), newPassword: password });
 export const updateMeBody = z.object({ name });
