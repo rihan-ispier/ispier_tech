@@ -28,5 +28,6 @@
   "26": "tsx@^4.23.16",
   "27": "vercel.json",
   "28": "setupEnv.ts",
-  "29": "@types/node@^26.6.12"
+  "29": "@types/node@^26.6.12",
+  "30": "makeLimiters"
 }

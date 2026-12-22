@@ -1,17 +1,17 @@
 # Graph Report - enterprise_booking_platform  (2026-12-22)
 
 ## Corpus Check
-- 78 files · ~43,322 words
+- 80 files · ~44,139 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 10 file(s) not represented in the graph (top: (none) 8, .example 1, .conf 1)
 
 ## Summary
-- 731 nodes · 2146 edges · 30 communities (23 shown, 7 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 16 edges (avg confidence: 0.86)
+- 737 nodes · 2154 edges · 31 communities (24 shown, 7 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 19 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c77cf75d`
+- Built from commit: `a36491c7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -45,6 +45,7 @@
 - tsx@^4.23.16
 - vercel.json
 - @types/node@^26.6.12
+- makeLimiters
 
 ## God Nodes (most connected - your core abstractions)
 1. `query()` - 70 edges
@@ -54,26 +55,26 @@
 5. `useAuth()` - 33 edges
 6. `audit()` - 33 edges
 7. `Card()` - 26 edges
-8. `BookingCalendar()` - 25 edges
-9. `Loading()` - 25 edges
-10. `useToast()` - 25 edges
+8. `Loading()` - 25 edges
+9. `useToast()` - 25 edges
+10. `BookingCalendar()` - 25 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `What Was Verified and Held Up` --references--> `auditorReadOnly()`  [INFERRED]
+  docs/SECURITY_REVIEW.md → backend/src/middlewares/auth.ts
+- `Findings Table` --references--> `originGuard()`  [INFERRED]
+  docs/SECURITY_REVIEW.md → backend/src/middlewares/security.ts
 - `2. Key technical decisions` --references--> `withTx()`  [INFERRED]
   README.md → backend/src/db/pool.ts
-- `SessionUser` --references--> `Role`  [EXTRACTED]
-  backend/src/services/auth.service.ts → backend/src/services/permissions.ts
+- `Findings Table` --references--> `makeLimiters()`  [INFERRED]
+  docs/SECURITY_REVIEW.md → backend/src/middlewares/security.ts
 - `TestUser` --references--> `Role`  [EXTRACTED]
   backend/tests/helpers.ts → backend/src/services/permissions.ts
-- `OfficeState` --references--> `Office`  [EXTRACTED]
-  frontend/src/auth/OfficeContext.tsx → frontend/src/lib/types.ts
-- `NavItem` --references--> `Role`  [EXTRACTED]
-  frontend/src/components/Layout.tsx → frontend/src/lib/types.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (30 total, 7 thin omitted)
+## Communities (31 total, 7 thin omitted)
 
 ### Community 0 - "BookingCalendar.tsx"
 Cohesion: 0.05
@@ -81,15 +82,15 @@ Nodes (144): App(), Guard(), AuthProvider(), AuthState, Ctx, useAuth(), Ctx, Off
 
 ### Community 1 - "query"
 Cohesion: 0.06
-Nodes (124): Db, isPgError(), query(), withTx(), main(), OFFICES, OfficeSeed, seedResourcesForCompany() (+116 more)
+Nodes (122): Db, isPgError(), query(), withTx(), main(), OFFICES, OfficeSeed, seedResourcesForCompany() (+114 more)
 
 ### Community 2 - "frontend/package.json"
 Cohesion: 0.06
 Nodes (47): dependencies, @fontsource/inter@^5.3.2, lucide-react@^1.95.0, luxon@^3.7.2, react@^19.3.1, react-dom@^19.3.1, react-router-dom@^7.18.8, @tanstack/react-query@^5.108.9 (+39 more)
 
 ### Community 3 - "helpers.ts"
-Cohesion: 0.19
-Nodes (33): pool, RETRYABLE, signAccessToken(), world(), decide(), req(), world(), world() (+25 more)
+Cohesion: 0.18
+Nodes (35): createApp(), pool, RETRYABLE, signAccessToken(), world(), decide(), req(), world() (+27 more)
 
 ### Community 4 - "schemas.ts"
 Cohesion: 0.05
@@ -128,8 +129,8 @@ Cohesion: 0.15
 Nodes (12): generateValue, key, sync, value, services, dockerContext, dockerfilePath, envVars (+4 more)
 
 ### Community 13 - "server.ts"
-Cohesion: 0.17
-Nodes (10): existsSyncSafe(), here, migrate(), app, server, shutdown(), stopSweeper, startExpirySweeper() (+2 more)
+Cohesion: 0.31
+Nodes (4): existsSyncSafe(), here, migrate(), setup()
 
 ### Community 14 - "Graphify (AI Context Management)"
 Cohesion: 0.33
@@ -148,24 +149,28 @@ Cohesion: 0.50
 Nodes (4): readTheme(), Theme, ThemeCtx, ThemeProvider()
 
 ### Community 18 - "env.ts"
-Cohesion: 0.18
-Nodes (9): zod@^4.6.7, bool, env, Env, parsed, schema, Level, order (+1 more)
+Cohesion: 0.17
+Nodes (12): bool, env, Env, parsed, schema, app, server, shutdown() (+4 more)
 
 ### Community 19 - "scripts"
 Cohesion: 0.25
 Nodes (8): scripts, build, dev, migrate, migrate:prod, start, test, typecheck
 
 ### Community 20 - "app.ts"
-Cohesion: 0.33
-Nodes (7): createApp(), errorHandler(), notFoundHandler(), defaultRateLimits, limitedResponse, makeLimiters(), RateLimitOptions
+Cohesion: 0.29
+Nodes (8): zod@^4.6.7, errorHandler(), notFoundHandler(), defaultRateLimits, limitedResponse, RateLimitOptions, express, zod
 
 ### Community 21 - ".oxlintrc.json"
 Cohesion: 0.33
 Nodes (5): plugins, rules, react/only-export-components, react/rules-of-hooks, $schema
 
 ### Community 23 - "auth.routes.ts"
-Cohesion: 0.27
-Nodes (10): originGuard(), authRouter(), clearRefreshCookie(), REFRESH_COOKIE, sessionBody(), setRefreshCookie(), joinBody, loginBody (+2 more)
+Cohesion: 0.24
+Nodes (11): originGuard(), authRouter(), clearRefreshCookie(), REFRESH_COOKIE, sessionBody(), setRefreshCookie(), joinBody, loginBody (+3 more)
+
+### Community 30 - "makeLimiters"
+Cohesion: 0.25
+Nodes (6): makeLimiters(), Findings Table, Not Verified in This Environment, Scope & Method, Security Review — Ispier (Enterprise Room & Equipment Booking Platform), What Was Verified and Held Up
 
 ## Knowledge Gaps
 - **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -174,13 +179,13 @@ Nodes (10): originGuard(), authRouter(), clearRefreshCookie(), REFRESH_COOKIE, s
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `query()` connect `query` to `helpers.ts`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+  _High betweenness centrality (0.050) - this node is a cross-community bridge._
 - **Should `BookingCalendar.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.05181818181818182 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.052282430213464695 - nodes in this community are weakly interconnected._
 - **Why does `react` connect `BookingCalendar.tsx` to `frontend/package.json`, `theme.tsx`?**
   _High betweenness centrality (0.050) - this node is a cross-community bridge._
 - **Should `query` be split into smaller, more focused modules?**
-  _Cohesion score 0.056896551724137934 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.058435720707222055 - nodes in this community are weakly interconnected._
 - **Why does `@tanstack/react-query` connect `BookingCalendar.tsx` to `frontend/package.json`?**
   _High betweenness centrality (0.041) - this node is a cross-community bridge._
 - **Should `frontend/package.json` be split into smaller, more focused modules?**
