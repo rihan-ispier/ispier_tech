@@ -13,6 +13,7 @@
         "migrate": "tsx src/db/migrate.ts",
         "migrate:prod": "node dist/db/migrate.js",
         "check:db": "tsx src/db/check.ts",
+        "import:resources": "tsx src/scripts/importResources.ts",
         "typecheck": "tsc --noEmit",
         "test": "vitest run"
     },

@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "backend/package.json": {
-    "mtime": 1798003268.706619,
-    "seen": 1798003330.5180795,
-    "ast_hash": "30c3d9e154b56276124506838c0a75ca",
+    "mtime": 1798007097.94415,
+    "seen": 1798007139.1602392,
+    "ast_hash": "dbfe5046e4390b4612169656bd3cb332",
     "semantic_hash": ""
   },
   "backend/src/app.ts": {
@@ -30,8 +30,8 @@
     "semantic_hash": ""
   },
   "backend/src/db/pool.ts": {
-    "mtime": 1798003238.6086605,
-    "seen": 1798003330.5205653,
+    "mtime": 1798003458.9180129,
+    "seen": 1798007139.1632462,
     "ast_hash": "d4928192ca1c3f857d57836d590bbec7",
     "semantic_hash": ""
   },
@@ -72,8 +72,8 @@
     "semantic_hash": ""
   },
   "backend/src/server.ts": {
-    "mtime": 1798003267.8681803,
-    "seen": 1798003330.5262222,
+    "mtime": 1798003459.8074389,
+    "seen": 1798007139.1662755,
     "ast_hash": "11784c7c8d0659e4cd954d6aca6f6fcd",
     "semantic_hash": ""
   },
@@ -465,6 +465,24 @@
     "mtime": 1798003288.4305096,
     "seen": 1798003330.5367036,
     "ast_hash": "764a192c4c6d350c9a3677c6bda938a4",
+    "semantic_hash": ""
+  },
+  "backend/data/resources.example.json": {
+    "mtime": 1798007097.4115915,
+    "seen": 1798007139.1602392,
+    "ast_hash": "d1d4f2f6b024d9f83dd5fa81bd52cdad",
+    "semantic_hash": ""
+  },
+  "backend/src/scripts/importResources.ts": {
+    "mtime": 1798007097.747318,
+    "seen": 1798007139.1662755,
+    "ast_hash": "7e59f2acf1bb78391fe4a6fc8d803091",
+    "semantic_hash": ""
+  },
+  "backend/tests/importResources.test.ts": {
+    "mtime": 1798007113.340445,
+    "seen": 1798007139.1781857,
+    "ast_hash": "5b713ef3bd170c008dc73b53703a484c",
     "semantic_hash": ""
   },
   "backend/package-lock.json": {

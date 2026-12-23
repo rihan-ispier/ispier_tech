@@ -1,17 +1,17 @@
 # Graph Report - enterprise_booking_platform  (2026-12-23)
 
 ## Corpus Check
-- 80 files · ~43,052 words
+- 83 files · ~44,151 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 11 file(s) not represented in the graph (top: (none) 8, .example 2, .conf 1)
 
 ## Summary
-- 702 nodes · 2133 edges · 29 communities (22 shown, 7 thin omitted)
+- 717 nodes · 2157 edges · 24 communities (21 shown, 3 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 18 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `61ea4b50`
+- Built from commit: `18d55bb6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,27 +21,22 @@
 - frontend/package.json
 - helpers.ts
 - schemas.ts
-- @types/pg@^8.23.1
+- importResources.ts
 - backend
 - compilerOptions
 - compilerOptions
 - dependencies
 - compilerOptions
-- devDependencies
+- backend/package.json
 - services
 - env.ts
 - Graphify (AI Context Management)
-- @types/supertest@^7.2.1
-- backend/package.json
 - theme.tsx
 - env.ts
 - scripts
 - app.ts
 - .oxlintrc.json
 - frontend/tsconfig.json
-- auth.routes.ts
-- jsonwebtoken
-- tsx@^4.23.16
 - vercel.json
 - makeLimiters
 
@@ -60,39 +55,43 @@
 ## Surprising Connections (you probably didn't know these)
 - `What Was Verified and Held Up` --references--> `auditorReadOnly()`  [INFERRED]
   docs/SECURITY_REVIEW.md → backend/src/middlewares/auth.ts
-- `Findings Table` --references--> `makeLimiters()`  [INFERRED]
-  docs/SECURITY_REVIEW.md → backend/src/middlewares/security.ts
 - `Findings Table` --references--> `originGuard()`  [INFERRED]
   docs/SECURITY_REVIEW.md → backend/src/middlewares/security.ts
-- `TestUser` --references--> `Role`  [EXTRACTED]
-  backend/tests/helpers.ts → backend/src/services/permissions.ts
+- `Findings Table` --references--> `makeLimiters()`  [INFERRED]
+  docs/SECURITY_REVIEW.md → backend/src/middlewares/security.ts
 - `createApp()` --indirect_call--> `errorHandler()`  [INFERRED]
+  backend/src/app.ts → backend/src/middlewares/error.ts
+- `createApp()` --indirect_call--> `notFoundHandler()`  [INFERRED]
   backend/src/app.ts → backend/src/middlewares/error.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (29 total, 7 thin omitted)
+## Communities (24 total, 3 thin omitted)
 
 ### Community 0 - "BookingCalendar.tsx"
 Cohesion: 0.05
 Nodes (143): App(), Guard(), AuthProvider(), AuthState, Ctx, useAuth(), Ctx, OfficeProvider() (+135 more)
 
 ### Community 1 - "query"
-Cohesion: 0.06
-Nodes (122): Db, isPgError(), query(), withTx(), main(), OFFICES, OfficeSeed, seedResourcesForCompany() (+114 more)
+Cohesion: 0.05
+Nodes (132): Db, isPgError(), query(), withTx(), main(), OFFICES, OfficeSeed, seedResourcesForCompany() (+124 more)
 
 ### Community 2 - "frontend/package.json"
 Cohesion: 0.06
-Nodes (48): dependencies, @fontsource/inter@^5.3.2, lucide-react@^1.95.0, luxon@^3.7.2, react@^19.3.1, react-dom@^19.3.1, react-router-dom@^7.18.8, @tanstack/react-query@^5.108.9 (+40 more)
+Nodes (47): dependencies, @fontsource/inter@^5.3.2, lucide-react@^1.95.0, luxon@^3.7.2, react@^19.3.1, react-dom@^19.3.1, react-router-dom@^7.18.8, @tanstack/react-query@^5.108.9 (+39 more)
 
 ### Community 3 - "helpers.ts"
-Cohesion: 0.17
-Nodes (36): parseDatabaseUrl(), pool, RETRYABLE, sanitizeDatabaseUrl(), signAccessToken(), world(), decide(), req() (+28 more)
+Cohesion: 0.18
+Nodes (34): parseDatabaseUrl(), pool, RETRYABLE, sanitizeDatabaseUrl(), world(), decide(), req(), world() (+26 more)
 
 ### Community 4 - "schemas.ts"
 Cohesion: 0.05
-Nodes (37): approvalsQuery, auditQuery, availabilityQuery, cancelBody, changePasswordBody, checkQuery, createBookingBody, createUserBody (+29 more)
+Nodes (40): approvalsQuery, auditQuery, availabilityQuery, cancelBody, changePasswordBody, checkQuery, createBookingBody, createUserBody (+32 more)
+
+### Community 5 - "importResources.ts"
+Cohesion: 0.20
+Nodes (11): apiFetch(), equipmentInput, ImportFile, importFileSchema, main(), officeBlock, promptHidden(), RESTRICTED_TYPES (+3 more)
 
 ### Community 6 - "backend"
 Cohesion: 0.08
@@ -107,78 +106,70 @@ Cohesion: 0.10
 Nodes (18): compilerOptions, outDir, rootDir, extends, include, compilerOptions, esModuleInterop, module (+10 more)
 
 ### Community 9 - "dependencies"
-Cohesion: 0.12
-Nodes (17): dependencies, bcrypt@^6.0.0, cookie-parser@^1.4.7, cors@^2.8.6, dotenv@^18.0.10, express@^5.3.0, express-rate-limit@^8.7.6, helmet@^9.0.0 (+9 more)
+Cohesion: 0.10
+Nodes (21): dependencies, bcrypt@^6.0.0, cookie-parser@^1.4.7, cors@^2.8.6, dotenv@^18.0.10, express@^5.3.0, express-rate-limit@^8.7.6, helmet@^9.0.0 (+13 more)
 
 ### Community 10 - "compilerOptions"
 Cohesion: 0.12
 Nodes (16): compilerOptions, allowImportingTsExtensions, erasableSyntaxOnly, lib, module, moduleDetection, noEmit, noFallthroughCasesInSwitch (+8 more)
 
-### Community 11 - "devDependencies"
-Cohesion: 0.13
-Nodes (15): devDependencies, supertest@^7.3.2, @types/cookie-parser@^1.4.10, @types/cors@^2.8.19, @types/express@^5.0.6, @types/luxon@^3.7.6, @types/node@^26.6.12, typescript@^7.1.2 (+7 more)
+### Community 11 - "backend/package.json"
+Cohesion: 0.08
+Nodes (31): devDependencies, supertest@^7.3.2, tsx@^4.23.16, @types/bcrypt@^6.0.0, @types/cookie-parser@^1.4.10, @types/cors@^2.8.19, @types/express@^5.0.6, @types/jsonwebtoken@^9.0.10 (+23 more)
 
 ### Community 12 - "services"
 Cohesion: 0.15
 Nodes (12): key, sync, value, services, buildCommand, envVars, healthCheckPath, name (+4 more)
 
 ### Community 13 - "env.ts"
-Cohesion: 0.13
-Nodes (13): zod@^4.6.7, bool, dbTarget, Env, parsed, schema, __dirname, migrationsDir (+5 more)
+Cohesion: 0.22
+Nodes (6): __dirname, migrationsDir, existsSyncSafe(), here, migrate(), setup()
 
 ### Community 14 - "Graphify (AI Context Management)"
 Cohesion: 0.33
 Nodes (5): Exclusions, Graphify (AI Context Management), Installation, Querying the Graph, Rebuild & Update
 
-### Community 16 - "backend/package.json"
-Cohesion: 0.18
-Nodes (10): @types/bcrypt@^6.0.0, @types/jsonwebtoken@^9.0.10, engines, node, name, private, type, version (+2 more)
-
 ### Community 17 - "theme.tsx"
-Cohesion: 0.50
-Nodes (4): readTheme(), Theme, ThemeCtx, ThemeProvider()
+Cohesion: 0.40
+Nodes (5): readTheme(), Theme, ThemeCtx, ThemeProvider(), useTheme()
 
 ### Community 18 - "env.ts"
-Cohesion: 0.24
-Nodes (8): app, formatDbError(), server, shutdown(), stopSweeper, Level, logger, order
+Cohesion: 0.16
+Nodes (14): bool, dbTarget, env, Env, parsed, schema, app, formatDbError() (+6 more)
 
 ### Community 19 - "scripts"
-Cohesion: 0.22
-Nodes (9): scripts, build, check:db, dev, migrate, migrate:prod, start, test (+1 more)
+Cohesion: 0.20
+Nodes (10): scripts, build, check:db, dev, import:resources, migrate, migrate:prod, start (+2 more)
 
 ### Community 20 - "app.ts"
-Cohesion: 0.29
-Nodes (9): createApp(), env, errorHandler(), notFoundHandler(), defaultRateLimits, limitedResponse, makeLimiters(), RateLimitOptions (+1 more)
+Cohesion: 0.28
+Nodes (9): createApp(), errorHandler(), notFoundHandler(), defaultRateLimits, limitedResponse, makeLimiters(), RateLimitOptions, Findings Table (+1 more)
 
 ### Community 21 - ".oxlintrc.json"
 Cohesion: 0.33
 Nodes (5): plugins, rules, react/only-export-components, react/rules-of-hooks, $schema
 
-### Community 23 - "auth.routes.ts"
-Cohesion: 0.24
-Nodes (11): originGuard(), authRouter(), clearRefreshCookie(), REFRESH_COOKIE, sessionBody(), setRefreshCookie(), joinBody, loginBody (+3 more)
-
 ### Community 30 - "makeLimiters"
-Cohesion: 0.33
-Nodes (5): Findings Table, Not Verified in This Environment, Scope & Method, Security Review — Ispier (Enterprise Room & Equipment Booking Platform), What Was Verified and Held Up
+Cohesion: 0.40
+Nodes (4): Not Verified in This Environment, Scope & Method, Security Review — Ispier (Enterprise Room & Equipment Booking Platform), What Was Verified and Held Up
 
 ## Knowledge Gaps
-- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `query()` connect `query` to `helpers.ts`, `env.ts`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+  _High betweenness centrality (0.059) - this node is a cross-community bridge._
 - **Should `BookingCalendar.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.052687529067836025 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.052753969835891305 - nodes in this community are weakly interconnected._
 - **Why does `react` connect `BookingCalendar.tsx` to `frontend/package.json`, `theme.tsx`?**
   _High betweenness centrality (0.054) - this node is a cross-community bridge._
 - **Should `query` be split into smaller, more focused modules?**
-  _Cohesion score 0.058012410125086185 - nodes in this community are weakly interconnected._
-- **Why does `@tanstack/react-query` connect `BookingCalendar.tsx` to `frontend/package.json`?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
+  _Cohesion score 0.05295349811478844 - nodes in this community are weakly interconnected._
+- **Why does `vitest` connect `helpers.ts` to `query`, `importResources.ts`, `backend/package.json`?**
+  _High betweenness centrality (0.046) - this node is a cross-community bridge._
 - **Should `frontend/package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.05551020408163265 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05612244897959184 - nodes in this community are weakly interconnected._
 - **Should `schemas.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.05263157894736842 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.04878048780487805 - nodes in this community are weakly interconnected._

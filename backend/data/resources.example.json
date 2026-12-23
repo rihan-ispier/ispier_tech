@@ -1,0 +1,16 @@
+{
+  "offices": [
+    {
+      "office": "Bengaluru Office",
+      "timezone": "Asia/Kolkata",
+      "rooms": [
+        { "name": "Conference Room A", "capacity": 12, "description": "Main floor" },
+        { "name": "Interview Room", "capacity": 3 }
+      ],
+      "equipment": [
+        { "name": "Projector", "type": "projector", "requiresApproval": false },
+        { "name": "3D Printer", "type": "3d_printer" }
+      ]
+    }
+  ]
+}
