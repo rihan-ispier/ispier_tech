@@ -4,10 +4,18 @@ import { env } from '../config/env.js';
 // Return int8 (COUNT) as number - all counts here are far below 2^53.
 pg.types.setTypeParser(20, (v) => Number(v));
 
+export function sanitizeDatabaseUrl(rawUrl: string): string {
+  const u = new URL(rawUrl);
+  u.searchParams.delete('sslmode');
+  u.searchParams.delete('ssl');
+  u.searchParams.delete('sslrootcert');
+  return u.toString();
+}
+
 export const pool = new pg.Pool({
-  connectionString: env.DATABASE_URL,
+  connectionString: sanitizeDatabaseUrl(env.DATABASE_URL),
   max: env.DB_POOL_MAX,
-  ssl: env.DATABASE_SSL ? { rejectUnauthorized: false } : undefined,
+  ssl: env.DATABASE_SSL ? { rejectUnauthorized: env.DATABASE_SSL_REJECT_UNAUTHORIZED } : undefined,
   idleTimeoutMillis: 30_000,
   connectionTimeoutMillis: 15_000,
 });

@@ -103,17 +103,22 @@ export function Login() {
   const [password, setPassword] = useState('')
   const [err, setErr] = useState<unknown>(null)
   const [busy, setBusy] = useState(false)
+  const [waking, setWaking] = useState(false)
   if (me) return <Navigate to="/" replace />
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
     setErr(null)
     setBusy(true)
+    setWaking(false)
+    const timer = setTimeout(() => setWaking(true), 4000)
     try {
       await login(email, password)
     } catch (ex) {
       setErr(ex)
     } finally {
+      clearTimeout(timer)
+      setWaking(false)
       setBusy(false)
     }
   }
@@ -129,6 +134,7 @@ export function Login() {
           <PasswordInput value={password} onChange={setPassword} autoComplete="current-password" />
         </Field>
         <Button variant="primary" type="submit" loading={busy} className="w-full">Sign in</Button>
+        {waking && <p className="text-center text-xs text-zinc-500">Waking up the server, this can take up to a minute...</p>}
         <p className="text-center text-sm text-zinc-600 dark:text-zinc-400">
           Setting up a new company? <Link className="font-medium text-brand-700 hover:underline dark:text-brand-400" to="/signup">Create a workspace</Link>
         </p>

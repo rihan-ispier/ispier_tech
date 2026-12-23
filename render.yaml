@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: ispier-tech-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_SSL
+        value: "true"
+      - key: DATABASE_SSL_REJECT_UNAUTHORIZED
+        value: "false"
+      - key: JWT_ACCESS_SECRET
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://ispier-tech.vercel.app
+      - key: COOKIE_SAMESITE
+        value: strict
+      - key: TRUST_PROXY
+        value: "2"

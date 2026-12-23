@@ -12,6 +12,7 @@
         "start": "node dist/server.js",
         "migrate": "tsx src/db/migrate.ts",
         "migrate:prod": "node dist/db/migrate.js",
+        "check:db": "tsx src/db/check.ts",
         "typecheck": "tsc --noEmit",
         "test": "vitest run"
     },

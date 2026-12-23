@@ -10,6 +10,7 @@ const schema = z.object({
   PORT: z.coerce.number().int().positive().default(4000),
   DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
   DATABASE_SSL: bool.default(false),
+  DATABASE_SSL_REJECT_UNAUTHORIZED: bool.default(false),
   DB_POOL_MAX: z.coerce.number().int().min(1).max(200).default(20),
   JWT_ACCESS_SECRET: z.string().min(32, 'JWT_ACCESS_SECRET must be at least 32 characters'),
   ACCESS_TOKEN_TTL_MINUTES: z.coerce.number().int().min(1).max(120).default(15),
@@ -31,6 +32,33 @@ if (!parsed.success) {
 
 const raw = parsed.data;
 const isProd = raw.NODE_ENV === 'production';
+
+export function parseDatabaseUrl(rawUrl: string): { host: string; port: string; database: string } {
+  let u: URL;
+  try {
+    u = new URL(rawUrl);
+  } catch {
+    throw new Error(
+      'DATABASE_URL is invalid: expected postgresql://USER:PASSWORD@HOST:PORT/DB. If your password contains special characters (@ # / ? : %), URL-encode them.',
+    );
+  }
+  if (u.protocol !== 'postgres:' && u.protocol !== 'postgresql:') {
+    throw new Error('DATABASE_URL is invalid: protocol must be postgresql:// or postgres://');
+  }
+  if (!u.hostname || u.hostname === 'base') {
+    throw new Error('DATABASE_URL is invalid: missing or placeholder host');
+  }
+  if (!u.port) {
+    throw new Error('DATABASE_URL is invalid: explicit port is required (e.g. :5432)');
+  }
+  const database = u.pathname.replace(/^\//, '');
+  if (!database) {
+    throw new Error('DATABASE_URL is invalid: database name is required');
+  }
+  return { host: u.hostname, port: u.port, database };
+}
+
+export const dbTarget = parseDatabaseUrl(raw.DATABASE_URL);
 
 if (isProd && /change-me/i.test(raw.JWT_ACCESS_SECRET)) {
   throw new Error('Refusing to start in production with the placeholder JWT_ACCESS_SECRET');
