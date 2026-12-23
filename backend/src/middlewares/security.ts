@@ -24,7 +24,7 @@ export function makeLimiters(o: RateLimitOptions) {
   const pass = (_req: Request, _res: Response, next: NextFunction) => next();
   if (!o.enabled) return { global: pass, auth: pass, authIp: pass };
   return {
-    global: rateLimit({ windowMs: 60_000, limit: o.globalPerMinute, standardHeaders: 'draft-7', legacyHeaders: false, message: limitedResponse }),
+    global: rateLimit({ windowMs: 60_000, limit: o.globalPerMinute, standardHeaders: 'draft-7', legacyHeaders: false, validate: { forwardedHeader: false }, message: limitedResponse }),
     // Login: keyed by IP *and* target email, so one attacker cannot lock out a whole office behind a shared NAT,
     // yet guessing passwords for a single account is throttled.
     auth: rateLimit({
@@ -32,6 +32,7 @@ export function makeLimiters(o: RateLimitOptions) {
       limit: o.authPerWindow,
       standardHeaders: 'draft-7',
       legacyHeaders: false,
+      validate: { forwardedHeader: false },
       message: limitedResponse,
       keyGenerator: (req) => `${ipKeyGenerator(req.ip ?? '')}|${String(req.body?.email ?? '').toLowerCase().slice(0, 320)}`,
     }),
@@ -41,6 +42,7 @@ export function makeLimiters(o: RateLimitOptions) {
       limit: o.authPerWindow * 3,
       standardHeaders: 'draft-7',
       legacyHeaders: false,
+      validate: { forwardedHeader: false },
       message: limitedResponse,
     }),
   };

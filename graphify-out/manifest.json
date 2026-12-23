@@ -12,15 +12,15 @@
     "semantic_hash": ""
   },
   "backend/src/app.ts": {
-    "mtime": 1797675546.597102,
-    "seen": 1797828188.6773977,
-    "ast_hash": "12be2690bfefff98a3f3f2c922419d7f",
+    "mtime": 1798007976.7970743,
+    "seen": 1798008003.2716289,
+    "ast_hash": "f882550cd52eb4c413e30b447bfa04fa",
     "semantic_hash": ""
   },
   "backend/src/config/env.ts": {
-    "mtime": 1798003238.5469139,
-    "seen": 1798003330.5190868,
-    "ast_hash": "a77a7a4d34c525bdc49064367b31c54a",
+    "mtime": 1798007952.715371,
+    "seen": 1798008003.2716289,
+    "ast_hash": "3c36cd348d1a497ac711b7198f441bef",
     "semantic_hash": ""
   },
   "backend/src/db/migrate.ts": {
@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "backend/src/middlewares/security.ts": {
-    "mtime": 1797675546.6542826,
-    "seen": 1797828188.6773977,
-    "ast_hash": "230cb02b459626fc01580309a7b4ee8d",
+    "mtime": 1798007976.3428884,
+    "seen": 1798008003.2760184,
+    "ast_hash": "104d58e663c25d3f9cdfcd9ebadcb21c",
     "semantic_hash": ""
   },
   "backend/src/routes/api.routes.ts": {
@@ -483,6 +483,12 @@
     "mtime": 1798007113.340445,
     "seen": 1798007139.1781857,
     "ast_hash": "5b713ef3bd170c008dc73b53703a484c",
+    "semantic_hash": ""
+  },
+  "backend/tests/proxy.test.ts": {
+    "mtime": 1798007977.037054,
+    "seen": 1798008003.3006837,
+    "ast_hash": "706de33f58832704b8f3a6ad1d805376",
     "semantic_hash": ""
   },
   "backend/package-lock.json": {

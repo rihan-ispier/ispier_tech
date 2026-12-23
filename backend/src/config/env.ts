@@ -19,6 +19,7 @@ const schema = z.object({
   COOKIE_SAMESITE: z.enum(['strict', 'lax', 'none']).default('strict'),
   COOKIE_SECURE: bool.optional(),
   TRUST_PROXY: z.coerce.number().int().min(0).default(0),
+  LOG_CLIENT_IP_ON_HEALTH: bool.default(false),
   BCRYPT_COST: z.coerce.number().int().min(4).max(15).default(12),
   EXPIRY_SWEEP_INTERVAL_SECONDS: z.coerce.number().int().min(5).default(60),
 });
@@ -62,6 +63,9 @@ export const dbTarget = parseDatabaseUrl(raw.DATABASE_URL);
 
 if (isProd && /change-me/i.test(raw.JWT_ACCESS_SECRET)) {
   throw new Error('Refusing to start in production with the placeholder JWT_ACCESS_SECRET');
+}
+if (isProd && raw.TRUST_PROXY === 0) {
+  throw new Error('TRUST_PROXY must be >= 1 in production (1 for Render, 2 for Vercel rewrite -> Render)');
 }
 
 export const env = {

@@ -3,6 +3,7 @@ import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
 import { env } from './config/env.js';
+import { logger } from './utils/logger.js';
 import { pool } from './db/pool.js';
 import { errorHandler, notFoundHandler } from './middlewares/error.js';
 import { defaultRateLimits, makeLimiters, type RateLimitOptions } from './middlewares/security.js';
@@ -30,7 +31,8 @@ export function createApp(opts: { rateLimit?: Partial<RateLimitOptions> } = {}) 
   app.use(express.json({ limit: '100kb' }));
   app.use(cookieParser());
 
-  app.get('/health', async (_req, res) => {
+  app.get('/health', async (req, res) => {
+    if (env.LOG_CLIENT_IP_ON_HEALTH) logger.info('health_client_ip', { ip: req.ip });
     try {
       await pool.query('SELECT 1');
       res.json({ status: 'ok' });
