@@ -1,0 +1,10 @@
+title = "Enterprise Booking Platform Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore generated graphify cache artifacts"
+paths = [
+  '''^graphify-out/cache/'''
+]

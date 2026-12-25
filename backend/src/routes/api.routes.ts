@@ -16,6 +16,10 @@ import * as S from './schemas.js';
 export function apiRouter() {
   const r = Router();
   r.use(authenticate);
+r.use((_req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store');
+  next();
+});
 
   // ------------------------------------------------------------------ /me (allowed for every role, incl. auditors)
   r.get('/me', asyncHandler(async (req, res) => res.json(await users.getMe(user(req)))));
